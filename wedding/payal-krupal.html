@@ -1310,7 +1310,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center 20%;
       border-radius: 50%;
       z-index: 2;
       opacity: 0;
@@ -3259,9 +3259,9 @@
         cacheTtlMs: 60 * 60 * 1000, // Cache 60 mins in localStorage to preserve monthly credits
         // Optional: Paste your Cloudflare Worker URL here for dedicated 24h edge caching
         proxyUrl: "",
-        // Optional: Direct static photo URLs (takes highest priority if provided)
-        bridePhotoUrl: "",
-        groomPhotoUrl: ""
+        // Direct static face photo URLs (takes highest priority)
+        bridePhotoUrl: "https://res.cloudinary.com/dc8dt3jvo/image/upload/v1796033480/1796033191327.jpg",
+        groomPhotoUrl: "https://res.cloudinary.com/dc8dt3jvo/image/upload/v1796033481/1796033123413_1.png"
       },
       events: [
         {
@@ -3691,17 +3691,32 @@
       return null;
     }
 
+    function buildCloudinaryFaceUrl(rawUrl, transform) {
+      if (!/res\.cloudinary\.com\/[^/]+\/image\/upload\//i.test(rawUrl)) return null;
+      return rawUrl.replace(/(\/image\/upload\/)(?!c_)/i, `$1${transform}/`);
+    }
+
     function loadAvatarWithCdnFallback(wrapId, imgId, rawUrl, cacheKey) {
       const wrap = document.getElementById(wrapId);
       const img = document.getElementById(imgId);
       if (!wrap || !img || !rawUrl) return;
 
-      // Build candidate image URLs:
-      // 1) wsrv.nl global image proxy (bypasses Instagram scontent CORP block & optimizes to 320x320)
-      // 2) Direct URL fallback
+      // Build smart candidate URLs:
+      // - For Cloudinary portraits: auto face-centered square crop first, then auto-gravity, then exact raw URL
+      // - For Instagram CDN: wsrv.nl proxy first to bypass CORP, then raw URL
       const isInstagramCdn = /cdninstagram\.com|fbcdn\.net/i.test(rawUrl);
-      const proxiedImg = `https://wsrv.nl/?url=${encodeURIComponent(rawUrl)}&w=320&h=320&fit=cover&output=webp`;
-      const candidates = isInstagramCdn ? [proxiedImg, rawUrl] : [rawUrl, proxiedImg];
+      const cloudFaceCrop = buildCloudinaryFaceUrl(rawUrl, "c_thumb,g_face,z_0.72,w_360,h_360,q_auto,f_auto");
+      const cloudAutoCrop = buildCloudinaryFaceUrl(rawUrl, "c_fill,g_auto,w_360,h_360,q_auto,f_auto");
+      const proxiedImg = `https://wsrv.nl/?url=${encodeURIComponent(rawUrl)}&w=360&h=360&fit=cover&a=attention&output=webp`;
+
+      let candidates;
+      if (cloudFaceCrop) {
+        candidates = [cloudFaceCrop, cloudAutoCrop, rawUrl, proxiedImg].filter(Boolean);
+      } else if (isInstagramCdn) {
+        candidates = [proxiedImg, rawUrl];
+      } else {
+        candidates = [rawUrl, proxiedImg];
+      }
 
       let idx = 0;
       const tryNext = () => {
