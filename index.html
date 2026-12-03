@@ -6147,165 +6147,7 @@
       }
     }
 
-  
     
-    
-    /* =========================================================================
-       DIWALI FESTIVE GREETING BANNER (FIRST PAGE - AS-IS EASODE DESIGN)
-       ========================================================================= */
-    .diwali-hero-banner {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 18px 24px;
-      margin-bottom: 18px;
-      border-radius: 20px;
-      background: #FFFFFF;
-      border: 1px solid #e5e1f2;
-      box-shadow: 0 14px 36px rgba(55, 43, 111, 0.06);
-      overflow: hidden;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-
-    html[data-theme="dark"] .diwali-hero-banner {
-      background: #000000 !important;
-      background-color: #000000 !important;
-      border-color: rgba(255, 255, 255, 0.16) !important;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
-    }
-
-    .diwali-banner-glow {
-      position: absolute;
-      top: -60px;
-      right: -40px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, rgba(28, 124, 226, 0.06) 52%, transparent 72%);
-      pointer-events: none;
-    }
-
-    .diwali-banner-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      min-width: 0;
-      z-index: 1;
-    }
-
-    .diwali-diya-box {
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-      border-radius: 14px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.38);
-      color: var(--accent-amber);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.14);
-    }
-
-    .diwali-copy-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .diwali-title-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .diwali-greeting-title {
-      font-family: 'Cal Sans', 'Inter', var(--font-heading), sans-serif;
-      font-size: clamp(1.08rem, 1.6vw, 1.28rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      line-height: 1.2;
-      margin: 0;
-    }
-
-    .diwali-gold-text {
-      background: linear-gradient(135deg, #d97706, #f59e0b, #ea580c);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    html[data-theme="dark"] .diwali-gold-text {
-      background: linear-gradient(135deg, #fbbf24, #f59e0b, #fb923c);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .diwali-period-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.42);
-      color: #d97706;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-
-    html[data-theme="dark"] .diwali-period-badge {
-      color: #fbbf24;
-    }
-
-    .diwali-period-badge .pulse-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #f59e0b;
-      box-shadow: 0 0 8px #f59e0b;
-      animation: pulseDot 2s infinite;
-    }
-
-    .diwali-greeting-sub {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-      margin: 0;
-    }
-
-    .diwali-banner-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-      z-index: 1;
-    }
-
-    @media (max-width: 820px) {
-      .diwali-hero-banner {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 16px 18px;
-        gap: 14px;
-      }
-      .diwali-banner-actions {
-        width: 100%;
-      }
-      .diwali-banner-actions .btn-primary {
-        width: 100%;
-        justify-content: center;
-      }
-    }
 
     /* =========================================================================
        CLEANED-UP MINIMALIST TITLE BAR & ACTIVE TAB CONTAINER (MATCHES .btn-icon)
@@ -6403,6 +6245,1636 @@
       display: none;
     }
 
+  
+    /* =========================================================================
+       EASODE HOMEPAGE CINEMATIC HERO SECTION (COMPLETE REDESIGN)
+       Modular styles preserving Easode light/dark themes, typography & tokens
+       ========================================================================= */
+    .cinema-hero {
+      position: relative;
+      width: 100%;
+      min-height: calc(100vh - 96px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 0 28px;
+      overflow: visible;
+    }
+
+    /* Stage 0, 1 & 2: Center Viewport Viscous Liquid-Spill Logo + GPU-Only Brand Lockup Reveal */
+    .cinema-intro-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .cinema-intro-stage.intro-docked {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Matches #cinema-brand-lockup pixel-for-pixel so the handoff has zero jump or reflow */
+    .cinema-intro-lockup {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    .cinema-morph-rig {
+      position: relative;
+      z-index: 3;
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    .cinema-liquid-svg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Pure flat minimalist contrast: solid #000000 on light, solid #FFFFFF on dark. Zero glow, zero gradients. */
+    .cinema-liquid-spill {
+      fill: #000000;
+      stroke: #000000;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cinema-sharp-logo {
+      fill: #000000;
+      opacity: 0;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), fill 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+    }
+
+    html[data-theme="dark"] .cinema-liquid-spill {
+      fill: #FFFFFF;
+      stroke: #FFFFFF;
+    }
+
+    html[data-theme="dark"] .cinema-sharp-logo {
+      fill: #FFFFFF;
+    }
+
+    /* Tile blooms organically from the glyph's inner footprint as the rig scales down (zero sudden size jump) */
+    .cinema-logo-tile-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #000000;
+      opacity: 0;
+      transform: scale(0.38);
+      transition:
+        opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+        transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.10s,
+        border-radius 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+    }
+
+    html[data-theme="dark"] .cinema-logo-tile-bg {
+      background: #FFFFFF;
+    }
+
+    .cinema-morph-rig.docking-tile .cinema-logo-tile-bg {
+      opacity: 1;
+      transform: scale(1);
+      border-radius: 18px;
+    }
+
+    .cinema-morph-rig.docking-tile .cinema-sharp-logo {
+      fill: #FFFFFF;
+    }
+
+    html[data-theme="dark"] .cinema-morph-rig.docking-tile .cinema-sharp-logo {
+      fill: #000000;
+    }
+
+    .cinema-morph-rig.logo-snapped .cinema-liquid-spill {
+      opacity: 0;
+    }
+
+    .cinema-morph-rig.logo-snapped .cinema-sharp-logo {
+      opacity: 1;
+    }
+
+    /* GPU-only mask reveal: sits cleanly behind logo (z-index: 1), zero max-width layout thrashing */
+    .cinema-intro-text {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      padding: 2px 4px 2px 0;
+      white-space: nowrap;
+      text-align: left;
+      pointer-events: none;
+    }
+
+    .cinema-intro-title {
+      font-family: 'Cal Sans', 'Inter', sans-serif !important;
+      font-synthesis: none;
+      font-size: clamp(2.4rem, 4.4vw, 3.65rem);
+      font-weight: 800 !important;
+      line-height: 0.98;
+      letter-spacing: -0.5px !important;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translate3d(-105%, 0, 0);
+      will-change: transform, opacity;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .cinema-intro-lockup.intro-text-open .cinema-intro-title {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .cinema-intro-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(0.68rem, 0.95vw, 0.78rem);
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-top: 7px;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      will-change: transform, opacity;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.26s, opacity 0.45s ease 0.26s;
+    }
+
+    .cinema-intro-lockup.intro-text-open .cinema-intro-sub {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* MAIN HERO 2-REGION DESKTOP GRID (45% Brand / 55% 3D Showcase) */
+    .cinema-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 45%) minmax(0, 55%);
+      gap: 28px;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* LEFT REGION: BRAND IDENTITY + TAGLINE + CTA */
+    .cinema-brand-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+      z-index: 4;
+    }
+
+    .cinema-brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      opacity: 0;
+    }
+
+    .cinema-brand-lockup.docked-visible {
+      opacity: 1;
+    }
+
+    .cinema-logo-anchor {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: #000000;
+      color: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: background-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cinema-logo-anchor.docked-visible {
+      opacity: 1;
+    }
+
+    .cinema-logo-anchor {
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cinema-logo-anchor:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .cinema-logo-anchor:active {
+      transform: scale(0.96);
+    }
+
+    .cinema-logo-anchor:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+    }
+
+    .cinema-logo-anchor .anchor-liquid-group {
+      fill: currentColor;
+      stroke: currentColor;
+      opacity: 0;
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cinema-logo-anchor .anchor-sharp-logo {
+      fill: currentColor;
+      opacity: 1;
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cinema-logo-anchor.is-replaying .anchor-liquid-group {
+      opacity: 1;
+    }
+
+    .cinema-logo-anchor.is-replaying .anchor-sharp-logo {
+      opacity: 0;
+    }
+
+    .cinema-logo-anchor svg,
+    .cinema-logo-anchor svg path {
+      fill: #FFFFFF;
+      color: #FFFFFF;
+      transition: fill 0.28s ease;
+    }
+
+    html[data-theme="dark"] .cinema-logo-anchor {
+      background: #FFFFFF;
+      color: #000000;
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: 0 12px 32px rgba(255, 255, 255, 0.12);
+    }
+
+    html[data-theme="dark"] .cinema-logo-anchor svg,
+    html[data-theme="dark"] .cinema-logo-anchor svg path {
+      fill: #000000;
+      color: #000000;
+    }
+
+    .cinema-brand-text-wrap {
+      overflow: hidden;
+      padding: 2px 4px 2px 0;
+    }
+
+    /* Docked brand typography stays static in its final resting position — zero duplicate enter animation on handoff */
+    .cinema-brand-name {
+      font-family: 'Cal Sans', 'Inter', sans-serif !important;
+      font-synthesis: none;
+      font-size: clamp(2.4rem, 4.4vw, 3.65rem);
+      font-weight: 800 !important;
+      line-height: 0.98;
+      letter-spacing: -0.5px !important;
+      color: var(--text-primary);
+      opacity: 1;
+      transform: none;
+    }
+
+    .cinema-brand-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(0.68rem, 0.95vw, 0.78rem);
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-top: 7px;
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Stage 3: Word-by-word Tagline Reveal + Animated Decorative Line */
+    .cinema-tagline-wrap {
+      max-width: 490px;
+      margin-bottom: 30px;
+    }
+
+    .cinema-tagline {
+      font-family: var(--font-heading);
+      font-size: clamp(1.18rem, 1.85vw, 1.56rem);
+      font-weight: 500;
+      line-height: 1.46;
+      letter-spacing: -0.015em;
+      color: var(--text-secondary);
+    }
+
+    .cinema-word {
+      display: inline-block;
+      margin-right: 0.28em;
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(2px);
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    .cinema-word.word-strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .cinema-word.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .cinema-tagline-rule {
+      margin-top: 18px;
+      width: 148px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      opacity: 0;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .cinema-tagline-rule.is-visible {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    /* Stage 6: CTA Buttons (Desktop sits under tagline; Mobile reorders beneath 3D showcase) */
+    .cinema-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .cinema-cta-row.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .cinema-cta-primary,
+    .cinema-cta-secondary {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.28s ease, color 0.28s ease, background-color 0.28s ease;
+    }
+
+    .cinema-cta-primary > *:not(.cinema-fill-circle),
+    .cinema-cta-secondary > *:not(.cinema-fill-circle) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cinema-cta-primary {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .cinema-cta-primary:hover {
+      transform: translateY(-2px);
+      background: #1e293b;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.20);
+    }
+
+    .cinema-cta-primary:active,
+    .cinema-cta-secondary:active {
+      transform: scale(0.98);
+    }
+
+    html[data-theme="dark"] .cinema-cta-primary {
+      background: #f8fafc;
+      color: #000000;
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    html[data-theme="dark"] .cinema-cta-primary:hover {
+      background: #e2e8f0;
+      color: #000000;
+    }
+
+    .cinema-cta-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .cinema-cta-secondary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(15, 23, 42, 0.26);
+    }
+
+    html[data-theme="dark"] .cinema-cta-secondary {
+      background: #000000;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    html[data-theme="dark"] .cinema-cta-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    /* Radial Touch-Origin Circle Fill (Grows from exact click/touch point to fill button background) */
+    .cinema-fill-circle {
+      position: absolute;
+      z-index: 1;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 1;
+      will-change: transform, opacity;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+    }
+
+    .cinema-fill-circle.fill-expand {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .cinema-fill-circle.fill-fade {
+      opacity: 0;
+    }
+
+    /* Button Fill Colors (Pure monochrome contrast inversion — white fill on primary in light mode) */
+    .cinema-cta-primary .cinema-fill-circle {
+      background: #ffffff;
+    }
+    .cinema-cta-primary.is-filled {
+      color: #0f172a !important;
+      border-color: #0f172a !important;
+    }
+    html[data-theme="dark"] .cinema-cta-primary .cinema-fill-circle {
+      background: #000000;
+    }
+    html[data-theme="dark"] .cinema-cta-primary.is-filled {
+      color: #ffffff !important;
+      border-color: #f8fafc !important;
+    }
+
+    .cinema-cta-secondary .cinema-fill-circle {
+      background: #0f172a;
+    }
+    .cinema-cta-secondary.is-filled {
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+    }
+    html[data-theme="dark"] .cinema-cta-secondary .cinema-fill-circle {
+      background: #f8fafc;
+    }
+    html[data-theme="dark"] .cinema-cta-secondary.is-filled {
+      color: #000000 !important;
+      border-color: #f8fafc !important;
+    }
+
+    /* RIGHT REGION: 3D CAPABILITY SHOWCASE (55% WIDTH ON DESKTOP, TRIANGULAR COMPOSITION) */
+    .cinema-showcase-col {
+      position: relative;
+      width: 100%;
+      min-height: 455px;
+      perspective: 1400px;
+      transform-style: preserve-3d;
+    }
+
+    .cinema-obj-slot {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      transform: translate3d(0, 32px, -40px) scale(0.84) rotateY(-12deg);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.92s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .cinema-obj-slot.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
+    }
+
+    /* Desktop Triangular Composition: Gently lowered toward CTA level */
+    .cinema-obj-web {
+      top: 26px;
+      right: 14%;
+      width: 204px;
+    }
+
+    .cinema-obj-mobile {
+      bottom: 8px;
+      left: 8%;
+      width: 192px;
+    }
+
+    .cinema-obj-windows {
+      bottom: -8px;
+      right: 4%;
+      width: 204px;
+    }
+
+    .cinema-parallax-layer {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-style: preserve-3d;
+      transition: transform 0.24s ease-out;
+      will-change: transform;
+    }
+
+    .obj3d-stage {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+      transform-style: preserve-3d;
+    }
+
+    .obj3d-shadow {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      width: 96px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0) 72%);
+      transform: translateX(-50%);
+      filter: blur(4px);
+      pointer-events: none;
+      animation: shadowPulse 6.8s ease-in-out infinite;
+    }
+
+    html[data-theme="dark"] .obj3d-shadow {
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(56, 189, 248, 0.08) 48%, rgba(0, 0, 0, 0) 76%);
+    }
+
+    @keyframes shadowPulse {
+      0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.85; }
+      50%      { transform: translateX(-50%) scale(0.84); opacity: 0.5; }
+    }
+
+    /* Independent Gentle Floating Animations */
+    .cinema-float-globe   { animation: floatGlobe 6.6s ease-in-out infinite; transform-style: preserve-3d; }
+    .cinema-float-phone   { animation: floatPhone 7.4s ease-in-out infinite; transform-style: preserve-3d; }
+    .cinema-float-cpu     { animation: floatCpu 7.0s ease-in-out infinite; transform-style: preserve-3d; }
+
+    @keyframes floatGlobe {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-9px); }
+    }
+    @keyframes floatPhone {
+      0%, 100% { transform: translateY(0px) rotateX(10deg) rotateY(-22deg) rotateZ(-5deg); }
+      50%      { transform: translateY(-10px) rotateX(13deg) rotateY(-15deg) rotateZ(-2deg); }
+    }
+    @keyframes floatCpu {
+      0%, 100% { transform: translateY(0px) rotateX(48deg) rotateZ(-28deg); }
+      50%      { transform: translateY(-8px) rotateX(52deg) rotateZ(-20deg); }
+    }
+
+    /* =====================================================================
+       OBJECT 1: FLOATING 3D GLOBE (WEB DEVELOPMENT)
+       Sculptural sphere with 3D rotating meridians, latitudes & studio lighting
+       ===================================================================== */
+    .globe3d-shell {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      transform-style: preserve-3d;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0%, rgba(226, 238, 252, 0.72) 26%, rgba(196, 219, 246, 0.42) 58%, rgba(28, 124, 226, 0.24) 84%, rgba(15, 23, 42, 0.18) 100%);
+      border: 1px solid rgba(28, 124, 226, 0.34);
+      box-shadow:
+        inset -16px -18px 30px rgba(15, 23, 42, 0.16),
+        inset 12px 12px 24px rgba(255, 255, 255, 0.85),
+        0 18px 36px rgba(15, 23, 42, 0.14),
+        0 0 28px rgba(28, 124, 226, 0.14);
+    }
+
+    html[data-theme="dark"] .globe3d-shell {
+      background:
+        radial-gradient(circle at 30% 26%, rgba(56, 189, 248, 0.36) 0%, rgba(30, 41, 59, 0.78) 38%, rgba(9, 13, 22, 0.94) 76%, #000000 100%);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow:
+        inset -16px -18px 32px rgba(0, 0, 0, 0.85),
+        inset 10px 10px 22px rgba(56, 189, 248, 0.24),
+        0 20px 44px rgba(0, 0, 0, 0.75),
+        0 0 34px rgba(56, 189, 248, 0.18);
+    }
+
+    .globe3d-tilt {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform: rotateZ(-14deg) rotateX(14deg);
+    }
+
+    .globe3d-spinner {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      animation: globeSpinY 20s linear infinite;
+    }
+
+    @keyframes globeSpinY {
+      from { transform: rotateY(0deg); }
+      to   { transform: rotateY(360deg); }
+    }
+
+    .globe-meridian {
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 1.2px solid rgba(28, 124, 226, 0.38);
+      transform-style: preserve-3d;
+    }
+
+    html[data-theme="dark"] .globe-meridian {
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+
+    .globe-m1 { transform: rotateY(0deg); }
+    .globe-m2 { transform: rotateY(36deg); }
+    .globe-m3 { transform: rotateY(72deg); }
+    .globe-m4 { transform: rotateY(108deg); }
+    .globe-m5 { transform: rotateY(144deg); }
+
+    .globe-lat {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 50%;
+      border: 1.15px solid rgba(28, 124, 226, 0.34);
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+    html[data-theme="dark"] .globe-lat {
+      border-color: rgba(56, 189, 248, 0.36);
+    }
+
+    .globe-lat-eq  { width: 126px; height: 126px; margin: -63px 0 0 -63px; transform: rotateX(90deg); border-width: 1.4px; }
+    .globe-lat-n1  { width: 108px; height: 108px; margin: -54px 0 0 -54px; transform: translateY(-28px) rotateX(90deg); }
+    .globe-lat-s1  { width: 108px; height: 108px; margin: -54px 0 0 -54px; transform: translateY(28px) rotateX(90deg); }
+    .globe-lat-n2  { width: 68px;  height: 68px;  margin: -34px 0 0 -34px; transform: translateY(-50px) rotateX(90deg); }
+    .globe-lat-s2  { width: 68px;  height: 68px;  margin: -34px 0 0 -34px; transform: translateY(50px) rotateX(90deg); }
+
+    .globe3d-specular {
+      position: absolute;
+      top: 14px;
+      left: 20px;
+      width: 44px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 72%);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+
+    html[data-theme="dark"] .globe3d-specular {
+      background: radial-gradient(ellipse at center, rgba(186, 230, 253, 0.45) 0%, rgba(56, 189, 248, 0) 74%);
+    }
+
+    /* =====================================================================
+       OBJECT 2: PREMIUM REALISTIC 3D SMARTPHONE (MOBILE APPLICATIONS)
+       Matches the 3D Globe's sculptural white semi-transparent frosted glass texture
+       ===================================================================== */
+    .phone3d-body {
+      position: relative;
+      width: 84px;
+      height: 158px;
+      transform-style: preserve-3d;
+    }
+
+    /* Stacked semi-transparent frosted glass contour layers for smooth 3D rounded thickness */
+    .phone3d-slab {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      border: 1px solid rgba(28, 124, 226, 0.24);
+      pointer-events: none;
+    }
+
+    .phone3d-slab-1 { transform: translateZ(5px);  background: rgba(255, 255, 255, 0.62); }
+    .phone3d-slab-2 { transform: translateZ(3px);  background: rgba(235, 245, 255, 0.48); }
+    .phone3d-slab-3 { transform: translateZ(1px);  background: rgba(218, 236, 253, 0.36); }
+    .phone3d-slab-4 { transform: translateZ(-1px); background: rgba(196, 222, 248, 0.28); }
+    .phone3d-slab-5 { transform: translateZ(-3px); background: rgba(176, 210, 244, 0.24); }
+    .phone3d-slab-6 {
+      transform: translateZ(-5px);
+      background: rgba(160, 200, 242, 0.22);
+      border-color: rgba(28, 124, 226, 0.34);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14), 0 0 26px rgba(28, 124, 226, 0.12);
+    }
+
+    html[data-theme="dark"] .phone3d-slab {
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+    html[data-theme="dark"] .phone3d-slab-1 { background: rgba(56, 189, 248, 0.18); }
+    html[data-theme="dark"] .phone3d-slab-2 { background: rgba(30, 41, 59, 0.42); }
+    html[data-theme="dark"] .phone3d-slab-3 { background: rgba(15, 23, 42, 0.48); }
+    html[data-theme="dark"] .phone3d-slab-4 { background: rgba(9, 13, 22, 0.56); }
+    html[data-theme="dark"] .phone3d-slab-5 { background: rgba(9, 13, 22, 0.64); }
+    html[data-theme="dark"] .phone3d-slab-6 {
+      background: rgba(0, 0, 0, 0.72);
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.78), 0 0 32px rgba(56, 189, 248, 0.16);
+    }
+
+    /* Front Translucent White Glass Chassis (Same lighting & rim tint as .globe3d-shell) */
+    .phone3d-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      transform: translateZ(6.5px);
+      padding: 4px;
+      background:
+        radial-gradient(circle at 26% 20%, rgba(255, 255, 255, 0.96) 0%, rgba(232, 242, 253, 0.76) 34%, rgba(202, 224, 248, 0.46) 68%, rgba(28, 124, 226, 0.22) 100%);
+      border: 1.2px solid rgba(28, 124, 226, 0.36);
+      box-shadow:
+        inset -10px -12px 22px rgba(15, 23, 42, 0.10),
+        inset 10px 10px 20px rgba(255, 255, 255, 0.9),
+        0 14px 30px rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      overflow: hidden;
+    }
+
+    html[data-theme="dark"] .phone3d-front {
+      background:
+        radial-gradient(circle at 26% 20%, rgba(56, 189, 248, 0.34) 0%, rgba(30, 41, 59, 0.72) 42%, rgba(9, 13, 22, 0.88) 78%, rgba(0, 0, 0, 0.94) 100%);
+      border-color: rgba(56, 189, 248, 0.46);
+      box-shadow:
+        inset -12px -14px 24px rgba(0, 0, 0, 0.78),
+        inset 8px 8px 18px rgba(56, 189, 248, 0.22),
+        0 18px 38px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Inner Semi-Transparent Glass Display Plane */
+    .phone3d-oled {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.85) 0%, rgba(226, 239, 252, 0.52) 45%, rgba(28, 124, 226, 0.14) 100%);
+      border: 1px solid rgba(28, 124, 226, 0.28);
+      box-shadow: inset 0 1px 8px rgba(255, 255, 255, 0.75);
+      overflow: hidden;
+    }
+
+    html[data-theme="dark"] .phone3d-oled {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(56, 189, 248, 0.22) 0%, rgba(15, 23, 42, 0.62) 52%, rgba(0, 0, 0, 0.82) 100%);
+      border-color: rgba(56, 189, 248, 0.34);
+      box-shadow: inset 0 1px 10px rgba(56, 189, 248, 0.16);
+    }
+
+    /* Sweeping Glass Specular Highlight */
+    .phone3d-glass-sheen {
+      position: absolute;
+      top: -30%;
+      left: -60%;
+      width: 65%;
+      height: 160%;
+      background: linear-gradient(108deg, transparent 0%, rgba(255, 255, 255, 0.65) 48%, rgba(255, 255, 255, 0.28) 56%, transparent 100%);
+      transform: rotate(12deg);
+      animation: phoneSheenGlide 6.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    html[data-theme="dark"] .phone3d-glass-sheen {
+      background: linear-gradient(108deg, transparent 0%, rgba(186, 230, 253, 0.24) 48%, rgba(56, 189, 248, 0.16) 56%, transparent 100%);
+    }
+
+    @keyframes phoneSheenGlide {
+      0%, 100% { transform: translateX(0%) rotate(12deg); opacity: 0.65; }
+      50%      { transform: translateX(185%) rotate(12deg); opacity: 0.95; }
+    }
+
+    /* Translucent Frosted Dynamic Island Pill + Optical Lens Dot */
+    .phone3d-pill {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 24px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(28, 124, 226, 0.18);
+      border: 1px solid rgba(28, 124, 226, 0.38);
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 2px;
+    }
+
+    html[data-theme="dark"] .phone3d-pill {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .phone3d-lens {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(28, 124, 226, 0.72);
+    }
+
+    html[data-theme="dark"] .phone3d-lens {
+      background: rgba(125, 211, 252, 0.85);
+    }
+
+    /* Minimal Frosted Geometric Ring Detail Inside Glass */
+    .phone3d-ambient-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 1.2px solid rgba(28, 124, 226, 0.32);
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7), rgba(28, 124, 226, 0.08));
+    }
+
+    html[data-theme="dark"] .phone3d-ambient-ring {
+      border-color: rgba(56, 189, 248, 0.36);
+      background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.22), transparent);
+    }
+
+    .phone3d-home-bar {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      width: 26px;
+      height: 2.2px;
+      border-radius: 99px;
+      background: rgba(28, 124, 226, 0.42);
+      transform: translateX(-50%);
+    }
+
+    html[data-theme="dark"] .phone3d-home-bar {
+      background: rgba(56, 189, 248, 0.48);
+    }
+
+    /* Translucent Glass Side Buttons */
+    .phone3d-btn {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      border: 0.8px solid rgba(28, 124, 226, 0.38);
+      border-radius: 2px;
+      transform-style: preserve-3d;
+    }
+
+    html[data-theme="dark"] .phone3d-btn {
+      background: rgba(56, 189, 248, 0.35);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .phone3d-btn-power {
+      right: -2.2px;
+      top: 42px;
+      width: 2.5px;
+      height: 22px;
+      transform: translateZ(1px);
+    }
+
+    .phone3d-btn-vol1 {
+      left: -2.2px;
+      top: 34px;
+      width: 2.5px;
+      height: 15px;
+      transform: translateZ(1px);
+    }
+
+    .phone3d-btn-vol2 {
+      left: -2.2px;
+      top: 54px;
+      width: 2.5px;
+      height: 15px;
+      transform: translateZ(1px);
+    }
+
+    /* =====================================================================
+       OBJECT 3: PRECISION 3D PROCESSOR / CPU CHIP (WINDOWS SOFTWARE)
+       Matches the 3D Globe & Smartphone's sculptural white semi-transparent glass texture
+       ===================================================================== */
+    .cpu3d-assembly {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      transform-style: preserve-3d;
+    }
+
+    /* Translucent Frosted White Glass Substrate Stack */
+    .cpu3d-pcb-base {
+      position: absolute;
+      inset: 0;
+      border-radius: 15px;
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.94) 0%, rgba(228, 240, 253, 0.72) 38%, rgba(196, 222, 248, 0.44) 72%, rgba(28, 124, 226, 0.22) 100%);
+      border: 1.2px solid rgba(28, 124, 226, 0.36);
+      box-shadow:
+        0 2px 0 rgba(214, 232, 250, 0.75),
+        0 4px 0 rgba(186, 214, 244, 0.58),
+        0 6px 0 rgba(154, 196, 238, 0.45),
+        0 8px 0 rgba(28, 124, 226, 0.26),
+        inset -10px -12px 22px rgba(15, 23, 42, 0.08),
+        inset 10px 10px 20px rgba(255, 255, 255, 0.88),
+        0 18px 34px rgba(15, 23, 42, 0.14),
+        0 0 26px rgba(28, 124, 226, 0.12);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transform-style: preserve-3d;
+    }
+
+    html[data-theme="dark"] .cpu3d-pcb-base {
+      background:
+        radial-gradient(circle at 28% 24%, rgba(56, 189, 248, 0.30) 0%, rgba(30, 41, 59, 0.74) 42%, rgba(9, 13, 22, 0.90) 78%, rgba(0, 0, 0, 0.95) 100%);
+      border-color: rgba(56, 189, 248, 0.44);
+      box-shadow:
+        0 2px 0 rgba(30, 41, 59, 0.85),
+        0 4px 0 rgba(15, 23, 42, 0.85),
+        0 6px 0 rgba(9, 13, 22, 0.9),
+        0 8px 0 rgba(0, 0, 0, 0.95),
+        inset -12px -14px 24px rgba(0, 0, 0, 0.78),
+        inset 8px 8px 18px rgba(56, 189, 248, 0.20),
+        0 22px 42px rgba(0, 0, 0, 0.78),
+        0 0 32px rgba(56, 189, 248, 0.16);
+    }
+
+    /* Translucent Glass-Blue Precision Contact Pins Along All 4 Sides */
+    .cpu-pins-edge {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .cpu-pins-top {
+      top: -6px; left: 14px; right: 14px; height: 6px;
+      background: repeating-linear-gradient(90deg, rgba(28, 124, 226, 0.48) 0 3.5px, rgba(255, 255, 255, 0.7) 3.5px 4.5px, transparent 4.5px 9.5px);
+    }
+    .cpu-pins-bottom {
+      bottom: -6px; left: 14px; right: 14px; height: 6px;
+      background: repeating-linear-gradient(90deg, rgba(28, 124, 226, 0.42) 0 3.5px, rgba(255, 255, 255, 0.6) 3.5px 4.5px, transparent 4.5px 9.5px);
+    }
+    .cpu-pins-left {
+      left: -6px; top: 14px; bottom: 14px; width: 6px;
+      background: repeating-linear-gradient(180deg, rgba(28, 124, 226, 0.48) 0 3.5px, rgba(255, 255, 255, 0.7) 3.5px 4.5px, transparent 4.5px 9.5px);
+    }
+    .cpu-pins-right {
+      right: -6px; top: 14px; bottom: 14px; width: 6px;
+      background: repeating-linear-gradient(180deg, rgba(28, 124, 226, 0.42) 0 3.5px, rgba(255, 255, 255, 0.6) 3.5px 4.5px, transparent 4.5px 9.5px);
+    }
+
+    html[data-theme="dark"] .cpu-pins-top,
+    html[data-theme="dark"] .cpu-pins-bottom {
+      background: repeating-linear-gradient(90deg, rgba(56, 189, 248, 0.55) 0 3.5px, rgba(186, 230, 253, 0.35) 3.5px 4.5px, transparent 4.5px 9.5px);
+    }
+    html[data-theme="dark"] .cpu-pins-left,
+    html[data-theme="dark"] .cpu-pins-right {
+      background: repeating-linear-gradient(180deg, rgba(56, 189, 248, 0.55) 0 3.5px, rgba(186, 230, 253, 0.35) 3.5px 4.5px, transparent 4.5px 9.5px);
+    }
+
+    /* Fine Etched Micro-Circuit Bus Traces on Translucent Substrate */
+    .cpu3d-traces {
+      position: absolute;
+      inset: 4px;
+      width: calc(100% - 8px);
+      height: calc(100% - 8px);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .cpu-corner-mark {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      width: 0;
+      height: 0;
+      border-left: 7px solid rgba(28, 124, 226, 0.65);
+      border-top: 7px solid transparent;
+    }
+
+    html[data-theme="dark"] .cpu-corner-mark {
+      border-left-color: rgba(56, 189, 248, 0.75);
+    }
+
+    /* Raised Frosted-Glass Integrated Heat Spreader (IHS) with Stepped Bevel */
+    .cpu3d-ihs-bevel {
+      position: absolute;
+      inset: 14px;
+      border-radius: 13px;
+      transform: translateZ(5px);
+      background: rgba(212, 232, 252, 0.45);
+      border: 1px solid rgba(28, 124, 226, 0.26);
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.12);
+      transform-style: preserve-3d;
+    }
+
+    html[data-theme="dark"] .cpu3d-ihs-bevel {
+      background: rgba(30, 41, 59, 0.55);
+      border-color: rgba(56, 189, 248, 0.30);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    .cpu3d-ihs {
+      position: absolute;
+      inset: 17px;
+      border-radius: 11px;
+      transform: translateZ(10px);
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.95) 0%, rgba(232, 242, 253, 0.74) 44%, rgba(196, 220, 248, 0.46) 100%);
+      border: 1px solid rgba(28, 124, 226, 0.36);
+      box-shadow:
+        inset 0 1px 4px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 8px rgba(28, 124, 226, 0.14),
+        0 6px 16px rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    html[data-theme="dark"] .cpu3d-ihs {
+      background:
+        radial-gradient(circle at 28% 24%, rgba(56, 189, 248, 0.28) 0%, rgba(30, 41, 59, 0.72) 48%, rgba(9, 13, 22, 0.88) 100%);
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow:
+        inset 0 1px 3px rgba(186, 230, 253, 0.22),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.72),
+        0 8px 18px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Subtle Frosted Corner Retention Notches on IHS */
+    .cpu3d-ihs::before,
+    .cpu3d-ihs::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 15px;
+      border-radius: 2px;
+      background: rgba(28, 124, 226, 0.24);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .cpu3d-ihs::before { left: -2px; }
+    .cpu3d-ihs::after  { right: -2px; }
+
+    html[data-theme="dark"] .cpu3d-ihs::before,
+    html[data-theme="dark"] .cpu3d-ihs::after {
+      background: rgba(56, 189, 248, 0.34);
+    }
+
+    /* Recessed Frosted-Glass Silicon Core Die with Lithography Micro-Grid & Gentle Pulse */
+    .cpu3d-core {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 9px;
+      transform: translateZ(3px);
+      background:
+        linear-gradient(90deg, rgba(28, 124, 226, 0.16) 1px, transparent 1px) 0 0 / 8px 8px,
+        linear-gradient(0deg, rgba(28, 124, 226, 0.16) 1px, transparent 1px) 0 0 / 8px 8px,
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.88), rgba(208, 230, 252, 0.56));
+      border: 1.2px solid rgba(28, 124, 226, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: cpuCorePulse 3.6s ease-in-out infinite;
+    }
+
+    html[data-theme="dark"] .cpu3d-core {
+      background:
+        linear-gradient(90deg, rgba(56, 189, 248, 0.18) 1px, transparent 1px) 0 0 / 8px 8px,
+        linear-gradient(0deg, rgba(56, 189, 248, 0.18) 1px, transparent 1px) 0 0 / 8px 8px,
+        linear-gradient(145deg, rgba(15, 23, 42, 0.82), rgba(2, 6, 23, 0.92));
+      border-color: rgba(56, 189, 248, 0.58);
+    }
+
+    .cpu3d-core-inner {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, rgba(28, 124, 226, 0.85), rgba(99, 102, 241, 0.82));
+      box-shadow: 0 0 12px rgba(28, 124, 226, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.42rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    @keyframes cpuCorePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(28, 124, 226, 0.28), inset 0 0 8px rgba(28, 124, 226, 0.18); }
+      50%      { box-shadow: 0 0 18px 3px rgba(56, 189, 248, 0.36), inset 0 0 12px rgba(56, 189, 248, 0.32); }
+    }
+
+    /* Stage 5: Minimal, Elegant Capability Labels Beneath Each 3D Object */
+    .cinema-cap-label {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--text-primary);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cinema-cap-label.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cinema-cap-hairline {
+      width: 22px;
+      height: 1.5px;
+      border-radius: 99px;
+      background: var(--accent-cyan);
+      opacity: 0.7;
+      transform: scaleX(0);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+    }
+
+    .cinema-cap-label.is-visible .cinema-cap-hairline {
+      transform: scaleX(1);
+    }
+
+    /* Stage 7: Frosted-Glass Orb + Seamless Arrow-Loop Scroll Indicator (Zero Blue Ripple Border) */
+    .cinema-scroll-indicator {
+      margin: 18px auto 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, transform 0.6s ease, color 0.22s ease;
+    }
+
+    .cinema-scroll-indicator.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cinema-scroll-indicator:hover {
+      color: var(--text-primary);
+    }
+
+    .cinema-scroll-orb {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.92), rgba(226, 240, 253, 0.55));
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08), inset 0 1px 4px rgba(255, 255, 255, 0.85);
+      color: var(--text-primary);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+    }
+
+    html[data-theme="dark"] .cinema-scroll-orb {
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.14), rgba(15, 23, 42, 0.82));
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), inset 0 1px 4px rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+    }
+
+    .cinema-scroll-orb .cinema-fill-circle {
+      background: #0f172a;
+    }
+
+    .cinema-scroll-orb.is-filled {
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+    }
+
+    html[data-theme="dark"] .cinema-scroll-orb .cinema-fill-circle {
+      background: #f8fafc;
+    }
+
+    html[data-theme="dark"] .cinema-scroll-orb.is-filled {
+      color: #000000 !important;
+      border-color: #f8fafc !important;
+    }
+
+    .cinema-scroll-indicator:hover .cinema-scroll-orb {
+      transform: translateY(2px) scale(1.05);
+    }
+
+    .cinema-scroll-orb-mask {
+      position: relative;
+      z-index: 2;
+      width: 16px;
+      height: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cinema-scroll-orb-mask svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: cinemaArrowLoop 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    @keyframes cinemaArrowLoop {
+      0%   { transform: translateY(-14px); opacity: 0; }
+      22%  { transform: translateY(0px); opacity: 1; }
+      68%  { transform: translateY(1px); opacity: 1; }
+      92%  { transform: translateY(15px); opacity: 0; }
+      100% { transform: translateY(15px); opacity: 0; }
+    }
+
+    /* Temporary Scroll Lock During Intro Transition Animation */
+    html.cinema-scroll-locked,
+    body.cinema-scroll-locked {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+      touch-action: none !important;
+    }
+
+    /* =========================================================================
+       RESPONSIVE MOBILE & TABLET ADAPTATION
+       - Tablet (768px..980px): 3-column equal horizontal row
+       - Smartphone (<= 767px): Single-object infinite horizontal carousel
+         (exits right shrinking, next enters from left growing) + full above-the-fold fit
+       ========================================================================= */
+    .cinema-cta-mobile-host {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .cinema-hero {
+        min-height: auto;
+        padding: 12px 0 32px;
+      }
+
+      .cinema-morph-rig {
+        width: 60px;
+        height: 60px;
+      }
+
+      .cinema-morph-rig.docking-tile .cinema-logo-tile-bg {
+        border-radius: 15px;
+      }
+
+      .cinema-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .cinema-brand-col {
+        align-items: center;
+        text-align: center;
+      }
+
+      .cinema-brand-lockup {
+        justify-content: center;
+        margin-bottom: 16px;
+      }
+
+      .cinema-logo-anchor {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+      }
+
+      .cinema-tagline-wrap {
+        max-width: 540px;
+        margin: 0 auto 6px;
+      }
+
+      .cinema-tagline-rule {
+        margin: 14px auto 0;
+        transform-origin: center;
+      }
+
+      .cinema-brand-col .cinema-cta-desktop {
+        display: none;
+      }
+
+      .cinema-cta-mobile-host {
+        display: flex;
+        justify-content: center;
+        margin-top: 22px;
+      }
+
+      /* Tablet (768px..980px): Equal 3-column horizontal row */
+      .cinema-showcase-col {
+        min-height: auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        align-items: end;
+        justify-items: center;
+        perspective: 1000px;
+      }
+
+      .cinema-obj-slot {
+        position: relative;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        max-width: 210px;
+        align-items: center;
+      }
+
+      .obj3d-stage {
+        width: 148px;
+        height: 152px;
+      }
+    }
+
+    /* SMARTPHONE VIEWPORTS (<= 767px):
+       - Balanced above-the-fold composition with smart spacing (zero dead voids or clutter)
+       - Horizontal single-object infinite carousel (exit right shrink / enter left grow)
+       - CTA buttons stacked vertically one above the other with proper spacing */
+    @media (max-width: 767px) {
+      main {
+        padding-top: 18px !important;
+      }
+
+      .cinema-intro-lockup {
+        gap: 12px;
+      }
+
+      .cinema-morph-rig {
+        width: 48px;
+        height: 48px;
+      }
+
+      .cinema-morph-rig.docking-tile .cinema-logo-tile-bg {
+        border-radius: 12px;
+      }
+
+      .cinema-intro-title {
+        font-size: clamp(1.75rem, 6.8vw, 2.2rem);
+      }
+
+      .cinema-intro-sub {
+        font-size: 0.6rem;
+        letter-spacing: 0.18em;
+        margin-top: 4px;
+      }
+
+      .cinema-hero {
+        min-height: calc(100svh - 22px);
+        min-height: calc(100dvh - 22px);
+        justify-content: space-evenly;
+        padding: 4px 0 10px;
+        gap: 8px;
+      }
+
+      .cinema-hero-grid {
+        gap: 8px;
+      }
+
+      .cinema-brand-lockup {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .cinema-brand-text-wrap {
+        text-align: left;
+      }
+
+      .cinema-logo-anchor {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+      }
+
+      .cinema-brand-name {
+        font-size: clamp(1.75rem, 6.8vw, 2.2rem);
+      }
+
+      .cinema-brand-sub {
+        font-size: 0.6rem;
+        letter-spacing: 0.18em;
+        margin-top: 4px;
+      }
+
+      .cinema-tagline-wrap {
+        max-width: 330px;
+        margin: 0 auto;
+      }
+
+      .cinema-tagline {
+        font-size: clamp(0.92rem, 3.5vw, 1.04rem);
+        line-height: 1.36;
+      }
+
+      .cinema-tagline-rule {
+        margin: 9px auto 0;
+        width: 104px;
+      }
+
+      /* Single-object horizontal viewport stage (clean separation between 3D model & label) */
+      .cinema-showcase-col {
+        display: block !important;
+        position: relative;
+        width: 100%;
+        height: 212px;
+        overflow: hidden;
+        perspective: 1000px;
+        margin: 10px 0 -2px;
+      }
+
+      .cinema-showcase-col .cinema-obj-slot {
+        position: absolute !important;
+        inset: 0 !important;
+        margin: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100%;
+        padding-top: 8px;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 16px;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(-115%, 0, 0) scale(0.56);
+        transition: none;
+      }
+
+      .cinema-showcase-col .cinema-obj-slot.mob-pos-center {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        pointer-events: auto;
+      }
+
+      .cinema-showcase-col .cinema-obj-slot.mob-pos-left {
+        opacity: 0;
+        transform: translate3d(-115%, 0, 0) scale(0.56);
+      }
+
+      .cinema-showcase-col .cinema-obj-slot.mob-pos-right {
+        opacity: 0;
+        transform: translate3d(115%, 0, 0) scale(0.56);
+      }
+
+      .cinema-showcase-col .cinema-obj-slot.mob-animating {
+        transition:
+          transform 0.82s cubic-bezier(0.42, 0, 0.22, 1),
+          opacity 0.72s cubic-bezier(0.42, 0, 0.22, 1) !important;
+      }
+
+      .obj3d-stage {
+        width: 136px;
+        height: 138px;
+        transform: scale(0.86);
+      }
+
+      .cinema-cap-label {
+        font-size: 0.64rem;
+        letter-spacing: 0.15em;
+        gap: 4px;
+      }
+
+      /* Smartphone CTA Buttons: Stacked vertically one on top of another with comfortable spacing */
+      .cinema-cta-mobile-host {
+        margin-top: 4px;
+        width: 100%;
+        padding: 0 12px;
+      }
+
+      .cinema-cta-mobile-host .cinema-cta-row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+        max-width: 290px;
+      }
+
+      .cinema-cta-mobile-host .cinema-cta-primary,
+      .cinema-cta-mobile-host .cinema-cta-secondary {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 18px;
+        font-size: 0.84rem;
+        gap: 8px;
+      }
+
+      .cinema-scroll-indicator {
+        margin: 4px auto 0;
+        gap: 5px;
+        font-size: 0.58rem;
+      }
+
+      .cinema-scroll-orb {
+        width: 30px;
+        height: 30px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cinema-intro-stage {
+        display: none !important;
+      }
+      .cinema-brand-lockup,
+      .cinema-logo-anchor,
+      .cinema-brand-name,
+      .cinema-brand-sub,
+      .cinema-word,
+      .cinema-tagline-rule,
+      .cinema-obj-slot,
+      .cinema-cap-label,
+      .cinema-cta-row,
+      .cinema-scroll-indicator {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        pointer-events: auto !important;
+        transition: none !important;
+      }
+      .cinema-float-globe,
+      .cinema-float-phone,
+      .cinema-float-cpu,
+      .globe3d-spinner,
+      .cpu3d-core,
+      .phone3d-glass-sheen,
+      .obj3d-shadow,
+      .cinema-scroll-dot {
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -6441,136 +7913,238 @@
   </nav>
 
   <main id="top">
-    <!-- =========================================================================
-         0. DIWALI FESTIVE GREETING & SPECIAL PAGE CALLOUT (LIMITED DIWALI PERIOD)
-         ========================================================================= -->
-    <aside class="diwali-hero-banner" aria-label="Happy Diwali Festive Greeting">
-      <div class="diwali-banner-glow" aria-hidden="true"></div>
-      <div class="diwali-banner-left">
-        <div class="diwali-diya-box" aria-hidden="true" title="Happy Diwali from Easode">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2C12 2 9.5 5.2 9.5 7.5C9.5 8.88 10.62 10 12 10C13.38 10 14.5 8.88 14.5 7.5C14.5 5.2 12 2 12 2Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M4 13H20C20 17.42 16.42 21 12 21C7.58 21 4 17.42 4 13Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M7.5 16.5C9 17.8 11 18.2 12 18.2C13 18.2 15 17.8 16.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M19 4L19.6 5.4L21 6L19.6 6.6L19 8L18.4 6.6L17 6L18.4 5.4L19 4Z" fill="currentColor"/>
-            <path d="M5 5L5.4 6L6.4 6.4L5.4 6.8L5 7.8L4.6 6.8L3.6 6.4L4.6 6L5 5Z" fill="currentColor"/>
-          </svg>
-        </div>
-        <div class="diwali-copy-wrap">
-          <div class="diwali-title-row">
-            <h2 class="diwali-greeting-title"><span class="diwali-gold-text">Happy Diwali</span> from Easode!</h2>
-            <span class="diwali-period-badge">
-              <span class="pulse-dot"></span>
-              <span>DIWALI PERIOD SPECIAL</span>
-            </span>
-          </div>
-          <p class="diwali-greeting-sub">
-            Wishing you and your team a joyful, prosperous Festival of Lights. Visit our special festive page live for this Diwali season.
-          </p>
-        </div>
-      </div>
-      <div class="diwali-banner-actions">
-        <a href="diwali.html" class="btn-primary">
-          <i data-icon="sparkles" class="icon-sm"></i>
-          <span>Visit Diwali Special</span>
-          <i data-icon="arrow-right" class="icon-sm"></i>
-        </a>
-      </div>
-    </aside>
+    <section class="cinema-hero" id="easode-cinema-hero" aria-label="Easode Brand Introduction">
+      <!-- Stage 0, 1 & 2: Center Viewport Viscous Liquid-Spill Logo + Brand Identity Reveal -->
+      <div class="cinema-intro-stage" id="cinema-intro-stage" aria-hidden="true">
+        <div class="cinema-intro-lockup" id="cinema-intro-lockup">
+          <div class="cinema-morph-rig" id="cinema-morph-rig">
+            <div class="cinema-logo-tile-bg"></div>
+            <svg class="cinema-liquid-svg" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Crisp flat metaball filter for viscous liquid pull & drop detachment (zero glow) -->
+                <filter id="easode-liquid-goo" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur" />
+                  <feColorMatrix in="blur" mode="matrix" values="
+                    1 0 0 0 0
+                    0 1 0 0 0
+                    0 0 1 0 0
+                    0 0 0 28 -12" result="goo" />
+                  <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+                </filter>
+              </defs>
 
-    <section class="hero">
-      <div class="hero-copy">
-        <h1>
-          Custom <span class="gradient-text">Apps, Websites &amp; Windows Software</span> Built Around Your Idea.
-        </h1>
-        <p class="lead">
-          <strong>Easode</strong> delivers custom Android applications, responsive websites, and Windows desktop software tailored to your business needs. Partner with us to build reliable digital solutions with transparent pricing.
-        </p>
-        <div class="hero-metrics" aria-label="Easode capabilities">
-          <div class="metric-pill icon-only" role="img" aria-label="Android Apps — Native Kotlin and Compose" title="Android Apps — Native Kotlin and Compose">
-            <i data-icon="smartphone" class="icon-md"></i>
+              <!-- Viscous Liquid-Spill Strokes & Detaching Drop (Right wall strictly flush at x=678) -->
+              <g class="cinema-liquid-spill" filter="url(#easode-liquid-goo)">
+                <circle id="liq-d1" cx="428" cy="645" r="0" stroke="none" />
+                <line id="liq-l1" x1="428" y1="645" x2="428" y2="645" stroke-width="102" stroke-linecap="round" fill="none" opacity="0" />
+                <line id="liq-l2" x1="636" y1="645" x2="636" y2="645" stroke-width="84" stroke-linecap="round" fill="none" opacity="0" />
+                <line id="liq-l3" x1="627" y1="354" x2="627" y2="354" stroke-width="84" stroke-linecap="round" fill="none" opacity="0" />
+                <line id="liq-l4" x1="610" y1="500" x2="610" y2="500" stroke-width="76" stroke-linecap="round" fill="none" opacity="0" />
+              </g>
+
+              <!-- Final Razor-Sharp Official EASODE Geometric Vector Mark -->
+              <path class="cinema-sharp-logo" d="M 373,303 L 630,303 A 48,48 0 0 1 678,351 L 678,648 A 48,48 0 0 1 630,696 L 526,696 A 51,51 0 0 1 526,594 L 594,594 L 594,568 L 510,568 A 68,68 0 0 1 510,432 L 594,432 L 594,405 L 373,405 A 51,51 0 0 1 373,303 Z M 387,567 A 65,65 0 1 1 387,697 A 65,65 0 1 1 387,567 Z" />
+            </svg>
           </div>
-          <div class="metric-pill icon-only" role="img" aria-label="Websites — Fast, Minimal and Responsive" title="Websites — Fast, Minimal and Responsive">
-            <i data-icon="globe" class="icon-md"></i>
-          </div>
-          <div class="metric-pill icon-only" role="img" aria-label="Windows Software — Custom Desktop Applications" title="Windows Software — Custom Desktop Applications">
-            <i data-icon="monitor" class="icon-md"></i>
+          <div class="cinema-intro-text">
+            <div class="cinema-intro-title">EASODE</div>
+            <div class="cinema-intro-sub">A SOFTWARE COMPANY</div>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT HERO: 3D ISOMETRIC SHOWCASE WITH ACCURATE PER-TAB FLOATING CARDS -->
-      <div class="hero-iso-scene" id="hero-stage-container">
-        <div class="iso-top-bar">
-          <div class="iso-tabs" role="tablist" aria-label="Easode Core Offerings">
-            <button type="button" class="iso-tab-btn active" data-preview="android" onclick="switchHeroAppCard('android', this)">Native Android Apps</button>
-            <button type="button" class="iso-tab-btn" data-preview="websites" onclick="switchHeroAppCard('websites', this)">Modern Websites</button>
-            <button type="button" class="iso-tab-btn" data-preview="windows" onclick="switchHeroAppCard('windows', this)">Windows Software</button>
+      <!-- Main 2-Region Hero Composition (Desktop 45% Brand / 55% 3D Showcase) -->
+      <div class="cinema-hero-grid">
+        <!-- LEFT REGION: BRAND IDENTITY, TAGLINE & DESKTOP CTAs -->
+        <div class="cinema-brand-col">
+          <div class="cinema-brand-lockup" id="cinema-brand-lockup">
+            <div class="cinema-logo-anchor" id="cinema-logo-anchor" role="button" tabindex="0" title="Click to replay EASODE logo animation" aria-label="Replay EASODE logo animation">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="100%" height="100%">
+                <defs>
+                  <filter id="easode-anchor-goo" x="-25%" y="-25%" width="150%" height="150%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur" />
+                    <feColorMatrix in="blur" mode="matrix" values="
+                      1 0 0 0 0
+                      0 1 0 0 0
+                      0 0 1 0 0
+                      0 0 0 28 -12" result="goo" />
+                    <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+                  </filter>
+                </defs>
+                <g class="anchor-liquid-group" filter="url(#easode-anchor-goo)">
+                  <circle id="anchor-d1" cx="428" cy="645" r="0" stroke="none" />
+                  <line id="anchor-l1" x1="428" y1="645" x2="428" y2="645" stroke-width="102" stroke-linecap="round" fill="none" opacity="0" />
+                  <line id="anchor-l2" x1="636" y1="645" x2="636" y2="645" stroke-width="84" stroke-linecap="round" fill="none" opacity="0" />
+                  <line id="anchor-l3" x1="627" y1="354" x2="627" y2="354" stroke-width="84" stroke-linecap="round" fill="none" opacity="0" />
+                  <line id="anchor-l4" x1="610" y1="500" x2="610" y2="500" stroke-width="76" stroke-linecap="round" fill="none" opacity="0" />
+                </g>
+                <path class="anchor-sharp-logo" d="M 373,303 L 630,303 A 48,48 0 0 1 678,351 L 678,648 A 48,48 0 0 1 630,696 L 526,696 A 51,51 0 0 1 526,594 L 594,594 L 594,568 L 510,568 A 68,68 0 0 1 510,432 L 594,432 L 594,405 L 373,405 A 51,51 0 0 1 373,303 Z M 387,567 A 65,65 0 1 1 387,697 A 65,65 0 1 1 387,567 Z" />
+              </svg>
+            </div>
+            <div class="cinema-brand-text-wrap">
+              <h1 class="cinema-brand-name" id="cinema-brand-name">EASODE</h1>
+              <p class="cinema-brand-sub" id="cinema-brand-sub">A SOFTWARE COMPANY</p>
+            </div>
           </div>
-          <span class="brand-badge" id="stage-telemetry">CLIENT SERVICE</span>
+
+          <div class="cinema-tagline-wrap">
+            <p class="cinema-tagline" id="cinema-tagline">
+              <span class="cinema-word word-strong">Engineering</span>
+              <span class="cinema-word">the</span>
+              <span class="cinema-word word-strong">Intangible</span>
+              <span class="cinema-word">Into</span>
+              <span class="cinema-word word-strong">Experiences</span>
+              <span class="cinema-word">That</span>
+              <span class="cinema-word word-strong">Redefine</span>
+              <span class="cinema-word">the</span>
+              <span class="cinema-word word-strong">Possible.</span>
+            </p>
+            <div class="cinema-tagline-rule" id="cinema-tagline-rule" aria-hidden="true"></div>
+          </div>
+
+          <div class="cinema-cta-row cinema-cta-desktop" id="cinema-cta-desktop">
+            <a href="products.html" class="cinema-cta-primary">
+              <span>Explore Our Products</span>
+              <i data-icon="arrow-right" class="icon-sm"></i>
+            </a>
+            <a href="price-calculator.html" class="cinema-cta-secondary">
+              <span>Let's Build Something</span>
+              <i data-icon="sparkles" class="icon-sm"></i>
+            </a>
+          </div>
         </div>
 
-        <div class="iso-stage-center" id="iso-stage-center">
-          <div class="iso-illustration-rig" id="iso-illustration-rig">
-            <!-- Base 3D Isometric Slab -->
-            <div class="iso-slab-base" id="iso-slab-content">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-family:var(--font-mono);font-size:0.67rem;color:#38bdf8;" id="iso-card-tag">CUSTOM ANDROID DEVELOPMENT</span>
-                <span style="width:8px;height:8px;border-radius:50%;background:#10b981;"></span>
-              </div>
-
-              <div>
-                <div style="font-family:var(--font-heading);font-size:1.2rem;font-weight:700;margin-bottom:4px;" id="iso-card-title">Client Android Applications</div>
-                <div style="font-size:0.75rem;color:#94a3b8;line-height:1.45;" id="iso-card-sub">Built from scratch in Kotlin &amp; Jetpack Compose for startups, businesses, and creators.</div>
-              </div>
-
-              <!-- Metric Bar inside Slab -->
-              <div style="display:grid;gap:7px;background:rgba(15,23,42,0.78);padding:11px;border-radius:14px;border:1px solid rgba(148,163,184,0.15);">
-                <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.67rem;">
-                  <span id="iso-metric-label">NATIVE UI PERFORMANCE</span>
-                  <span style="color:#38bdf8;" id="iso-metric-val">60 FPS Smooth</span>
+        <!-- RIGHT REGION: SCULPTURAL 3D CAPABILITY SHOWCASE (TRIANGULAR COMPOSITION) -->
+        <div class="cinema-showcase-col" id="cinema-showcase-col" aria-label="Easode Core Software Development Capabilities">
+          <!-- OBJECT 1: WEB DEVELOPMENT — Floating 3D Globe (Upper-Right) -->
+          <div class="cinema-obj-slot cinema-obj-web" id="cinema-obj-web">
+            <div class="cinema-parallax-layer" data-depth="1.15">
+              <div class="obj3d-stage">
+                <div class="cinema-float-globe">
+                  <div class="globe3d-shell" role="img" aria-label="3D rotating globe representing Web Development">
+                    <div class="globe3d-tilt">
+                      <div class="globe3d-spinner">
+                        <span class="globe-meridian globe-m1"></span>
+                        <span class="globe-meridian globe-m2"></span>
+                        <span class="globe-meridian globe-m3"></span>
+                        <span class="globe-meridian globe-m4"></span>
+                        <span class="globe-meridian globe-m5"></span>
+                      </div>
+                      <span class="globe-lat globe-lat-eq"></span>
+                      <span class="globe-lat globe-lat-n1"></span>
+                      <span class="globe-lat globe-lat-s1"></span>
+                      <span class="globe-lat globe-lat-n2"></span>
+                      <span class="globe-lat globe-lat-s2"></span>
+                    </div>
+                    <span class="globe3d-specular"></span>
+                  </div>
                 </div>
-                <div style="height:6px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;">
-                  <div id="iso-metric-bar" style="width:96%;height:100%;background:linear-gradient(90deg,#38bdf8,#6366f1);border-radius:999px;transition:width 0.3s ease;"></div>
+                <span class="obj3d-shadow"></span>
+              </div>
+            </div>
+            <div class="cinema-cap-label" id="cinema-lbl-web">
+              <span class="cinema-cap-hairline"></span>
+              <span>WEB DEVELOPMENT</span>
+            </div>
+          </div>
+
+          <!-- OBJECT 2: MOBILE APPLICATIONS — Premium Multi-Layer 3D Smartphone (Lower-Middle) -->
+          <div class="cinema-obj-slot cinema-obj-mobile" id="cinema-obj-mobile">
+            <div class="cinema-parallax-layer" data-depth="1.45">
+              <div class="obj3d-stage">
+                <div class="cinema-float-phone">
+                  <div class="phone3d-body" role="img" aria-label="3D flagship smartphone representing Mobile Application Development">
+                    <span class="phone3d-slab phone3d-slab-6"></span>
+                    <span class="phone3d-slab phone3d-slab-5"></span>
+                    <span class="phone3d-slab phone3d-slab-4"></span>
+                    <span class="phone3d-slab phone3d-slab-3"></span>
+                    <span class="phone3d-slab phone3d-slab-2"></span>
+                    <span class="phone3d-slab phone3d-slab-1"></span>
+                    <span class="phone3d-btn phone3d-btn-power"></span>
+                    <span class="phone3d-btn phone3d-btn-vol1"></span>
+                    <span class="phone3d-btn phone3d-btn-vol2"></span>
+                    <div class="phone3d-front">
+                      <div class="phone3d-oled">
+                        <span class="phone3d-pill"><span class="phone3d-lens"></span></span>
+                        <span class="phone3d-ambient-ring"></span>
+                        <span class="phone3d-glass-sheen"></span>
+                        <span class="phone3d-home-bar"></span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-
-              <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.65rem;color:#94a3b8;">
-                <span id="iso-footer-left">Kotlin • Material 3 • Room/Cloud</span>
-                <span style="color:#34d399;" id="iso-footer-right">Play Store Ready</span>
+                <span class="obj3d-shadow" style="animation-delay:0.8s;"></span>
               </div>
             </div>
+            <div class="cinema-cap-label" id="cinema-lbl-mobile">
+              <span class="cinema-cap-hairline"></span>
+              <span>MOBILE APPLICATIONS</span>
+            </div>
+          </div>
 
-            <!-- Floating 3D Card 1 (Dynamically updates label + value per tab) -->
-            <div class="iso-float-card card-top-left" onclick="pulseIsoCard(this)">
-              <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--text-secondary);" id="iso-float-1-lbl">TECH STACK</div>
-              <div style="font-family:var(--font-heading);font-size:0.9rem;font-weight:700;color:var(--accent-amber);display:flex;align-items:center;gap:5px;">
-                <i data-icon="sparkles" class="icon-sm"></i>
-                <span id="iso-float-1">Kotlin &amp; Compose</span>
+          <!-- OBJECT 3: WINDOWS SOFTWARE — Precision Industrial 3D Processor (Lower-Right) -->
+          <div class="cinema-obj-slot cinema-obj-windows" id="cinema-obj-windows">
+            <div class="cinema-parallax-layer" data-depth="0.95">
+              <div class="obj3d-stage">
+                <div class="cinema-float-cpu">
+                  <div class="cpu3d-assembly" role="img" aria-label="3D processor chip representing Windows Software Development">
+                    <div class="cpu3d-pcb-base">
+                      <span class="cpu-pins-edge cpu-pins-top"></span>
+                      <span class="cpu-pins-edge cpu-pins-bottom"></span>
+                      <span class="cpu-pins-edge cpu-pins-left"></span>
+                      <span class="cpu-pins-edge cpu-pins-right"></span>
+                      <svg class="cpu3d-traces" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                        <path d="M10 18H22L30 26M90 18H78L70 26M10 82H22L30 74M90 82H78L70 74" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M10 34H18M10 66H18M90 34H82M90 66H82M34 10V18M66 10V18M34 90V82M66 90V82" stroke="#94a3b8" stroke-width="1.15" stroke-linecap="round"/>
+                        <circle cx="22" cy="18" r="1.4" fill="#38bdf8"/>
+                        <circle cx="78" cy="18" r="1.4" fill="#38bdf8"/>
+                        <circle cx="22" cy="82" r="1.4" fill="#38bdf8"/>
+                        <circle cx="78" cy="82" r="1.4" fill="#38bdf8"/>
+                      </svg>
+                      <span class="cpu-corner-mark"></span>
+                      <div class="cpu3d-ihs-bevel"></div>
+                      <div class="cpu3d-ihs">
+                        <div class="cpu3d-core">
+                          <div class="cpu3d-core-inner">x64</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span class="obj3d-shadow" style="animation-delay:1.4s;"></span>
               </div>
             </div>
-
-            <!-- Floating 3D Card 2 (Dynamically updates label + value per tab) -->
-            <div class="iso-float-card card-top-right" onclick="pulseIsoCard(this)">
-              <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--text-secondary);" id="iso-float-2-lbl">DATA MODE</div>
-              <div style="font-family:var(--font-heading);font-size:0.86rem;font-weight:700;color:var(--accent-cyan);" id="iso-float-2">Offline or Cloud</div>
-            </div>
-
-            <!-- Floating 3D Card 3 (Dynamically updates label + value per tab) -->
-            <div class="iso-float-card card-bottom-right" onclick="pulseIsoCard(this)">
-              <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--text-secondary);" id="iso-float-3-lbl">DELIVERY</div>
-              <div style="font-family:var(--font-heading);font-size:0.86rem;font-weight:700;color:var(--accent-emerald);display:flex;align-items:center;gap:5px;">
-                <i data-icon="check-circle" class="icon-sm"></i>
-                <span id="iso-float-3">Full Source Code</span>
-              </div>
+            <div class="cinema-cap-label" id="cinema-lbl-windows">
+              <span class="cinema-cap-hairline"></span>
+              <span>WINDOWS SOFTWARE</span>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="iso-bottom-bar">
-          <a href="price-calculator.html" style="color:var(--accent-cyan);text-decoration:none;font-weight:600;">Configure Your App or Website →</a>
+      <!-- Mobile CTA Slot (Placed cleanly below 3D Capability Showcase on Mobile) -->
+      <div class="cinema-cta-mobile-host">
+        <div class="cinema-cta-row" id="cinema-cta-mobile">
+          <a href="products.html" class="cinema-cta-primary">
+            <span>Explore Our Products</span>
+            <i data-icon="arrow-right" class="icon-sm"></i>
+          </a>
+          <a href="price-calculator.html" class="cinema-cta-secondary">
+            <span>Let's Build Something</span>
+            <i data-icon="sparkles" class="icon-sm"></i>
+          </a>
         </div>
       </div>
+
+      <!-- Stage 7: Frosted-Glass Ripple Orb + Seamless Arrow-Loop Scroll Indicator -->
+      <a href="#products" class="cinema-scroll-indicator" id="cinema-scroll-indicator" aria-label="Scroll to explore Easode products">
+        <span class="cinema-scroll-orb" aria-hidden="true">
+          <span class="cinema-scroll-orb-mask">
+            <svg viewBox="0 0 16 16"><path d="M8 2.5v10.5M4 9.5L8 13.5L12 9.5" /></svg>
+          </span>
+        </span>
+        <span>SCROLL TO EXPLORE</span>
+      </a>
     </section>
 
     <!-- =========================================================================
@@ -7975,7 +9549,7 @@
 
       // Subtle entrance animations on key cards & sections
       const revealTargets = document.querySelectorAll(
-        '.diwali-hero-banner, .hero-copy, .hero-iso-scene, .device-showcase-grid, .autrex-showcase-card, .tilt-card, .studio-banner, ' +
+        '.hero-copy, .hero-iso-scene, .device-showcase-grid, .autrex-showcase-card, .tilt-card, .studio-banner, ' +
         '.store-hero, .store-controls-bar, .product-store-card, .ai-era-banner, .tier-tabs-container, ' +
         '.summary-card-min, .terms-hero-card, .terms-section-card'
       );
@@ -8001,6 +9575,546 @@
         });
       } else {
         revealTargets.forEach((el) => el.classList.add('revealed'));
+      }
+    })();
+
+  
+    /* =========================================================================
+       EASODE HOMEPAGE CINEMATIC HERO SEQUENCER & 3D PARALLAX CONTROLLER
+       ========================================================================= */
+    (function initEasodeCinematicHero() {
+      const heroEl = document.getElementById('easode-cinema-hero');
+      if (!heroEl) return;
+
+      const introStage = document.getElementById('cinema-intro-stage');
+      const introLockup = document.getElementById('cinema-intro-lockup');
+      const brandLockup = document.getElementById('cinema-brand-lockup');
+      const morphRig = document.getElementById('cinema-morph-rig');
+      const logoAnchor = document.getElementById('cinema-logo-anchor');
+      const brandName = document.getElementById('cinema-brand-name');
+      const brandSub = document.getElementById('cinema-brand-sub');
+      const words = Array.from(document.querySelectorAll('#cinema-tagline .cinema-word'));
+      const taglineRule = document.getElementById('cinema-tagline-rule');
+      const objWeb = document.getElementById('cinema-obj-web');
+      const objMobile = document.getElementById('cinema-obj-mobile');
+      const objWindows = document.getElementById('cinema-obj-windows');
+      const lblWeb = document.getElementById('cinema-lbl-web');
+      const lblMobile = document.getElementById('cinema-lbl-mobile');
+      const lblWindows = document.getElementById('cinema-lbl-windows');
+      const ctaDesktop = document.getElementById('cinema-cta-desktop');
+      const ctaMobile = document.getElementById('cinema-cta-mobile');
+      const scrollInd = document.getElementById('cinema-scroll-indicator');
+      const showcaseCol = document.getElementById('cinema-showcase-col');
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const mobileCarouselMQ = window.matchMedia('(max-width: 767px)');
+      const objSlots = [objWeb, objMobile, objWindows].filter(Boolean);
+      const lblSlots = [lblWeb, lblMobile, lblWindows].filter(Boolean);
+
+      // Temporary Scroll Lock during the initial hero intro transition animation
+      let isScrollLocked = false;
+      function preventScrollEvent(e) {
+        if (isScrollLocked) e.preventDefault();
+      }
+      function preventKeyScroll(e) {
+        if (!isScrollLocked) return;
+        const keys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' ', 'Home', 'End'];
+        if (keys.includes(e.key)) e.preventDefault();
+      }
+      function lockPageScroll() {
+        if (isScrollLocked) return;
+        isScrollLocked = true;
+        document.documentElement.classList.add('cinema-scroll-locked');
+        document.body.classList.add('cinema-scroll-locked');
+        window.addEventListener('wheel', preventScrollEvent, { passive: false });
+        window.addEventListener('touchmove', preventScrollEvent, { passive: false });
+        window.addEventListener('keydown', preventKeyScroll, { passive: false });
+      }
+      function unlockPageScroll() {
+        if (!isScrollLocked) return;
+        isScrollLocked = false;
+        document.documentElement.classList.remove('cinema-scroll-locked');
+        document.body.classList.remove('cinema-scroll-locked');
+        window.removeEventListener('wheel', preventScrollEvent);
+        window.removeEventListener('touchmove', preventScrollEvent);
+        window.removeEventListener('keydown', preventKeyScroll);
+      }
+
+      // Mobile Infinite Horizontal Single-Object Carousel (Exit Right Shrink / Enter Left Grow)
+      let mobCarouselIdx = 0;
+      let mobCarouselTimer = null;
+      let mobCarouselActive = false;
+
+      function clearMobileCarouselClasses() {
+        objSlots.forEach(el => {
+          el.classList.remove('mob-pos-center', 'mob-pos-left', 'mob-pos-right', 'mob-animating');
+        });
+      }
+
+      function stopMobileCarousel() {
+        mobCarouselActive = false;
+        if (mobCarouselTimer) {
+          clearInterval(mobCarouselTimer);
+          mobCarouselTimer = null;
+        }
+        clearMobileCarouselClasses();
+      }
+
+      function advanceMobileCarousel() {
+        if (!mobCarouselActive || !mobileCarouselMQ.matches || objSlots.length < 2) return;
+        const currentEl = objSlots[mobCarouselIdx];
+        const nextIdx = (mobCarouselIdx + 1) % objSlots.length;
+        const nextEl = objSlots[nextIdx];
+
+        // Position next object off-screen to the left (shrunk) without transition
+        nextEl.classList.remove('mob-animating', 'mob-pos-center', 'mob-pos-right');
+        nextEl.classList.add('mob-pos-left');
+        // Force synchronous reflow so the browser registers the left starting position
+        void nextEl.offsetWidth;
+
+        // Simultaneously: current exits right & shrinks, next enters from left & grows to center
+        currentEl.classList.add('mob-animating');
+        nextEl.classList.add('mob-animating');
+        currentEl.classList.remove('mob-pos-center');
+        currentEl.classList.add('mob-pos-right');
+        nextEl.classList.remove('mob-pos-left');
+        nextEl.classList.add('mob-pos-center');
+
+        // Ensure incoming object's label is visible
+        if (lblSlots[nextIdx]) lblSlots[nextIdx].classList.add('is-visible');
+
+        mobCarouselIdx = nextIdx;
+      }
+
+      function startMobileCarousel() {
+        if (prefersReducedMotion || !mobileCarouselMQ.matches || objSlots.length < 2) return;
+        stopMobileCarousel();
+        mobCarouselActive = true;
+        mobCarouselIdx = 0;
+
+        // Place first object at center, others staged off-screen left
+        objSlots.forEach((el, i) => {
+          el.classList.add('is-visible');
+          el.classList.remove('mob-animating', 'mob-pos-center', 'mob-pos-left', 'mob-pos-right');
+          el.classList.add(i === 0 ? 'mob-pos-center' : 'mob-pos-left');
+        });
+        lblSlots.forEach(l => l.classList.add('is-visible'));
+
+        // Trigger smooth entrance from left for the very first object
+        const firstEl = objSlots[0];
+        firstEl.classList.remove('mob-pos-center');
+        firstEl.classList.add('mob-pos-left');
+        void firstEl.offsetWidth;
+        firstEl.classList.add('mob-animating');
+        firstEl.classList.remove('mob-pos-left');
+        firstEl.classList.add('mob-pos-center');
+
+        mobCarouselTimer = setInterval(advanceMobileCarousel, 3000);
+      }
+
+      mobileCarouselMQ.addEventListener('change', (e) => {
+        if (e.matches) {
+          startMobileCarousel();
+        } else {
+          stopMobileCarousel();
+          objSlots.forEach(el => el.classList.add('is-visible'));
+          lblSlots.forEach(l => l.classList.add('is-visible'));
+        }
+      });
+
+      function revealAllImmediate() {
+        if (introStage) introStage.classList.add('intro-docked');
+        if (brandLockup) brandLockup.classList.add('docked-visible');
+        if (logoAnchor) logoAnchor.classList.add('docked-visible');
+        if (brandName) brandName.classList.add('is-visible');
+        if (brandSub) brandSub.classList.add('is-visible');
+        words.forEach(w => w.classList.add('is-visible'));
+        if (taglineRule) taglineRule.classList.add('is-visible');
+        [objWeb, objMobile, objWindows, lblWeb, lblMobile, lblWindows, ctaDesktop, ctaMobile, scrollInd]
+          .forEach(el => { if (el) el.classList.add('is-visible'); });
+      }
+
+      if (prefersReducedMotion) {
+        revealAllImmediate();
+        if (mobileCarouselMQ.matches && objSlots[0]) {
+          objSlots[0].classList.add('mob-pos-center');
+        }
+        return;
+      }
+
+      // Disable user scrolling while the intro transition sequence plays (if near top)
+      if ((window.scrollY || window.pageYOffset || 0) < 40) {
+        window.scrollTo(0, 0);
+        lockPageScroll();
+      }
+      // Failsafe unlock so user is never stuck even if background tab throttles timers
+      setTimeout(unlockPageScroll, 7500);
+
+      // Stage 1: Smooth Viscous Liquid-Spill Logo Formation (D1 -> L1 -> Pinch D1 -> L2 -> L3 -> L4)
+      const elD1 = document.getElementById('liq-d1');
+      const elL1 = document.getElementById('liq-l1');
+      const elL2 = document.getElementById('liq-l2');
+      const elL3 = document.getElementById('liq-l3');
+      const elL4 = document.getElementById('liq-l4');
+
+      function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      // Organic viscous ease with subtle liquid overshoot & crisp settle
+      function easeLiquidOvershoot(t, s = 1.45) {
+        const u = clamp01(t) - 1;
+        return 1 + (s + 1) * u * u * u + s * u * u;
+      }
+      function easeCubicOut(t) {
+        const u = 1 - clamp01(t);
+        return 1 - u * u * u;
+      }
+      function easeInOutQuad(t) {
+        const x = clamp01(t);
+        return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+      }
+
+      function resetLiquidElements(els) {
+        els.d1.setAttribute('cx', '428');
+        els.d1.setAttribute('cy', '645');
+        els.d1.setAttribute('r', '0');
+        els.l1.setAttribute('opacity', '0');
+        els.l1.setAttribute('x1', '428');
+        els.l1.setAttribute('x2', '428');
+        els.l2.setAttribute('opacity', '0');
+        els.l2.setAttribute('x1', '636');
+        els.l2.setAttribute('x2', '636');
+        els.l2.setAttribute('y1', '645');
+        els.l2.setAttribute('y2', '645');
+        els.l3.setAttribute('opacity', '0');
+        els.l3.setAttribute('stroke-width', '84');
+        els.l3.setAttribute('x1', '627');
+        els.l3.setAttribute('x2', '627');
+        els.l4.setAttribute('opacity', '0');
+        els.l4.setAttribute('stroke-width', '76');
+        els.l4.setAttribute('x1', '610');
+        els.l4.setAttribute('x2', '610');
+      }
+
+      function playLiquidSpillSequence(els, { delayMs = 0, onSnap, onComplete } = {}) {
+        resetLiquidElements(els);
+        const startTime = performance.now() + delayMs;
+        let snapped = false;
+        let rafHandle = null;
+
+        function tick(now) {
+          const ms = now - startTime;
+          if (ms < 0) {
+            rafHandle = window.requestAnimationFrame(tick);
+            return;
+          }
+
+          // 0..240ms: Single circular dot appears smoothly at base
+          if (ms <= 240) {
+            const p = easeLiquidOvershoot(ms / 240, 1.15);
+            els.d1.setAttribute('cx', '428');
+            els.d1.setAttribute('cy', '645');
+            els.d1.setAttribute('r', (51 * p).toFixed(2));
+          }
+
+          // 1. Base Stretch (D1 -> L1): 220..680ms
+          if (ms > 220 && ms <= 700) {
+            const raw = clamp01((ms - 220) / 460);
+            const pStretch = easeInOutQuad(raw);
+            els.d1.setAttribute('r', '51');
+            els.l1.setAttribute('opacity', '1');
+            els.l1.setAttribute('x1', lerp(428, 398, pStretch).toFixed(2));
+            els.l1.setAttribute('x2', lerp(428, 627, pStretch).toFixed(2));
+          }
+
+          // 2. Drop Detachment (D1 pinches off cleanly at left end of L1): 640..1080ms
+          if (ms > 640 && ms <= 1120) {
+            const raw = clamp01((ms - 640) / 440);
+            const pPull = easeInOutQuad(raw);
+            const pDrop = easeLiquidOvershoot(raw, 1.15);
+            els.l1.setAttribute('opacity', '1');
+            els.l1.setAttribute('x1', lerp(398, 526, pPull).toFixed(2));
+            els.l1.setAttribute('x2', '627');
+            els.d1.setAttribute('cx', lerp(428, 387, pDrop).toFixed(2));
+            els.d1.setAttribute('cy', lerp(645, 632, pDrop).toFixed(2));
+            els.d1.setAttribute('r', lerp(51, 65, easeCubicOut(raw)).toFixed(2));
+          }
+
+          // 3. Vertical Rise (L2 curves smoothly upward from right end of L1): 960..1420ms
+          if (ms > 960 && ms <= 1460) {
+            const raw = clamp01((ms - 960) / 460);
+            const pRise = easeInOutQuad(raw);
+            els.l2.setAttribute('opacity', Math.min(1, raw * 4).toFixed(2));
+            els.l2.setAttribute('x1', '636');
+            els.l2.setAttribute('x2', '636');
+            els.l2.setAttribute('y1', '645');
+            els.l2.setAttribute('y2', lerp(645, 354, pRise).toFixed(2));
+          }
+
+          // 4. Top Spill (L3 spills seamlessly left; right cap strictly flush at x=678): 1340..1800ms
+          if (ms > 1340 && ms <= 1840) {
+            const raw = clamp01((ms - 1340) / 460);
+            const pSpill = easeLiquidOvershoot(raw, 0.95);
+            const wTop = lerp(84, 102, easeCubicOut(raw));
+            const xStart = 678 - wTop / 2;
+            els.l2.setAttribute('y2', '354');
+            els.l3.setAttribute('opacity', Math.min(1, raw * 4).toFixed(2));
+            els.l3.setAttribute('stroke-width', wTop.toFixed(2));
+            els.l3.setAttribute('x1', xStart.toFixed(2));
+            els.l3.setAttribute('x2', lerp(xStart, 373, pSpill).toFixed(2));
+          }
+
+          // 5. Middle Branch (L4 branches left from midpoint of L2; right edge strictly flush at x=678): 1720..2180ms
+          if (ms > 1720 && ms <= 2220) {
+            const raw = clamp01((ms - 1720) / 460);
+            const pBranch = easeLiquidOvershoot(raw, 1.05);
+            const wMid = lerp(76, 136, easeCubicOut(raw));
+            const xAnchor = 678 - wMid / 2;
+            els.l3.setAttribute('stroke-width', '102');
+            els.l3.setAttribute('x1', '627');
+            els.l3.setAttribute('x2', '373');
+            els.l4.setAttribute('opacity', Math.min(1, raw * 4).toFixed(2));
+            els.l4.setAttribute('stroke-width', wMid.toFixed(2));
+            els.l4.setAttribute('x1', xAnchor.toFixed(2));
+            els.l4.setAttribute('x2', lerp(xAnchor, 510, pBranch).toFixed(2));
+          }
+
+          // Razor-sharp geometric settle
+          if (ms > 2180 && !snapped) {
+            snapped = true;
+            els.l4.setAttribute('stroke-width', '136');
+            els.l4.setAttribute('x1', '610');
+            els.l4.setAttribute('x2', '510');
+            if (onSnap) onSnap();
+          }
+
+          if (ms > 2500) {
+            if (onComplete) onComplete();
+            return;
+          }
+
+          rafHandle = window.requestAnimationFrame(tick);
+        }
+
+        rafHandle = window.requestAnimationFrame(tick);
+        return () => { if (rafHandle) window.cancelAnimationFrame(rafHandle); };
+      }
+
+      function positionLogoDeadCenterForIntro() {
+        if (!introLockup || !morphRig) return;
+        const isMob = mobileCarouselMQ.matches;
+        const introScale = isMob ? 2.65 : 2.6;
+        // Measure how far right of morphRig the lockup center sits so we offset morphRig to exact viewport center
+        const lockRect = introLockup.getBoundingClientRect();
+        const rigRect = morphRig.getBoundingClientRect();
+        const offsetToCenterX = (lockRect.left + lockRect.width / 2) - (rigRect.left + rigRect.width / 2);
+
+        introLockup.style.transition = 'none';
+        introLockup.style.transform = `translate3d(0px, 0px, 0) scale(${isMob ? 1.06 : 1.14})`;
+        morphRig.style.transition = 'none';
+        morphRig.style.transform = `translate3d(${offsetToCenterX.toFixed(1)}px, 0px, 0) scale(${introScale})`;
+        void morphRig.offsetWidth;
+      }
+
+      function runDownstreamSequence() {
+        // Stage 2a (Still Centered): Logo smoothly scales & moves left to its lockup slot while EASODE slides out cleanly from behind it
+        if (morphRig) {
+          morphRig.classList.add('docking-tile');
+          morphRig.style.transition = 'transform 0.66s cubic-bezier(0.22, 1, 0.36, 1)';
+          morphRig.style.transform = 'translate3d(0px, 0px, 0) scale(1)';
+        }
+        setTimeout(() => {
+          if (introLockup) introLockup.classList.add('intro-text-open');
+        }, 120);
+
+        // Stage 2b (Wait until EASODE + A SOFTWARE COMPANY have appeared): Glide entire brand lockup upward/leftward into exact docked position
+        const glideStartMs = 1080;
+        setTimeout(() => {
+          if (introLockup && brandLockup) {
+            // Measure target vs current center at scale(1) for a pixel-locked handoff
+            const fromRect = introLockup.getBoundingClientRect();
+            const toRect = brandLockup.getBoundingClientRect();
+            const dx = (toRect.left + toRect.width / 2) - (fromRect.left + fromRect.width / 2);
+            const dy = (toRect.top + toRect.height / 2) - (fromRect.top + fromRect.height / 2);
+
+            introLockup.style.transition = 'transform 0.76s cubic-bezier(0.22, 1, 0.36, 1)';
+            introLockup.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(1)`;
+
+            setTimeout(() => {
+              brandLockup.classList.add('docked-visible');
+              if (logoAnchor) logoAnchor.classList.add('docked-visible');
+              if (brandName) brandName.classList.add('is-visible');
+              if (brandSub) brandSub.classList.add('is-visible');
+              if (introStage) introStage.classList.add('intro-docked');
+            }, 765);
+          }
+
+          // Stage 3: Tagline reveals word by word right as the brand lockup settles into place
+          const taglineStart = 640;
+          words.forEach((wordEl, idx) => {
+            setTimeout(() => wordEl.classList.add('is-visible'), taglineStart + idx * 64);
+          });
+          const ruleTime = taglineStart + words.length * 64 + 100;
+          setTimeout(() => { if (taglineRule) taglineRule.classList.add('is-visible'); }, ruleTime);
+
+          // Stage 4 & 5: 3D Capability Objects & Labels (Desktop triangular vs. Smartphone infinite carousel)
+          const objStart = ruleTime + 150;
+          if (mobileCarouselMQ.matches) {
+            setTimeout(() => { startMobileCarousel(); }, objStart + 40);
+            setTimeout(() => {
+              if (ctaDesktop) ctaDesktop.classList.add('is-visible');
+              if (ctaMobile) ctaMobile.classList.add('is-visible');
+            }, objStart + 460);
+            setTimeout(() => {
+              if (scrollInd) scrollInd.classList.add('is-visible');
+              unlockPageScroll();
+            }, objStart + 760);
+          } else {
+            setTimeout(() => { if (objWeb) objWeb.classList.add('is-visible'); }, objStart + 40);
+            setTimeout(() => { if (objMobile) objMobile.classList.add('is-visible'); }, objStart + 320);
+            setTimeout(() => { if (objWindows) objWindows.classList.add('is-visible'); }, objStart + 600);
+
+            setTimeout(() => { if (lblWeb) lblWeb.classList.add('is-visible'); }, objStart + 740);
+            setTimeout(() => { if (lblMobile) lblMobile.classList.add('is-visible'); }, objStart + 900);
+            setTimeout(() => { if (lblWindows) lblWindows.classList.add('is-visible'); }, objStart + 1060);
+
+            setTimeout(() => {
+              if (ctaDesktop) ctaDesktop.classList.add('is-visible');
+              if (ctaMobile) ctaMobile.classList.add('is-visible');
+            }, objStart + 1220);
+
+            setTimeout(() => {
+              if (scrollInd) scrollInd.classList.add('is-visible');
+              unlockPageScroll();
+            }, objStart + 1480);
+          }
+        }, glideStartMs);
+      }
+
+      // Position logo dead-center via GPU transform (zero layout shift), then run liquid-spill intro
+      positionLogoDeadCenterForIntro();
+      playLiquidSpillSequence(
+        { d1: elD1, l1: elL1, l2: elL2, l3: elL3, l4: elL4 },
+        {
+          delayMs: 120,
+          onSnap: () => { if (morphRig) morphRig.classList.add('logo-snapped'); },
+          onComplete: runDownstreamSequence
+        }
+      );
+
+      // Click (or Enter/Space) on docked logo icon repeats the liquid-spill animation in place
+      if (logoAnchor) {
+        const anchorEls = {
+          d1: document.getElementById('anchor-d1'),
+          l1: document.getElementById('anchor-l1'),
+          l2: document.getElementById('anchor-l2'),
+          l3: document.getElementById('anchor-l3'),
+          l4: document.getElementById('anchor-l4')
+        };
+        let cancelAnchorReplay = null;
+
+        function replayLogoInPlace() {
+          if (!anchorEls.d1) return;
+          if (cancelAnchorReplay) cancelAnchorReplay();
+          logoAnchor.classList.add('is-replaying');
+          cancelAnchorReplay = playLiquidSpillSequence(anchorEls, {
+            delayMs: 20,
+            onSnap: () => { logoAnchor.classList.remove('is-replaying'); },
+            onComplete: () => { cancelAnchorReplay = null; }
+          });
+        }
+
+        logoAnchor.addEventListener('click', replayLogoInPlace);
+        logoAnchor.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            replayLogoInPlace();
+          }
+        });
+      }
+
+      // Radial Touch-Origin Circle Fill for Hero CTA Buttons & Scroll Orb (No blue border ripple)
+      (function initRadialFillButtons() {
+        const ctaButtons = Array.from(heroEl.querySelectorAll('.cinema-cta-primary, .cinema-cta-secondary'));
+        const scrollOrb = heroEl.querySelector('.cinema-scroll-orb');
+
+        function attachRadialFill(triggerEl, surfaceEl) {
+          if (!triggerEl || !surfaceEl) return;
+
+          function spawnFill(e) {
+            const rect = surfaceEl.getBoundingClientRect();
+            const clientX = typeof e.clientX === 'number' ? e.clientX : rect.left + rect.width / 2;
+            const clientY = typeof e.clientY === 'number' ? e.clientY : rect.top + rect.height / 2;
+            // Clamp origin inside surface bounds (handles taps on label text of scroll indicator cleanly)
+            const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+            const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+            const maxDist = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y));
+            const diameter = Math.ceil(maxDist * 2) + 8;
+
+            const circle = document.createElement('span');
+            circle.className = 'cinema-fill-circle';
+            circle.style.width = `${diameter}px`;
+            circle.style.height = `${diameter}px`;
+            circle.style.left = `${x.toFixed(1)}px`;
+            circle.style.top = `${y.toFixed(1)}px`;
+            surfaceEl.appendChild(circle);
+            surfaceEl.classList.add('is-filled');
+
+            // Force reflow then smoothly grow circle from touch point to cover entire background
+            void circle.offsetWidth;
+            circle.classList.add('fill-expand');
+
+            const release = () => {
+              window.removeEventListener('pointerup', release);
+              window.removeEventListener('pointercancel', release);
+              setTimeout(() => {
+                circle.classList.add('fill-fade');
+                surfaceEl.classList.remove('is-filled');
+                setTimeout(() => circle.remove(), 380);
+              }, 260);
+            };
+            window.addEventListener('pointerup', release, { once: true });
+            window.addEventListener('pointercancel', release, { once: true });
+          }
+
+          triggerEl.addEventListener('pointerdown', spawnFill, { passive: true });
+        }
+
+        ctaButtons.forEach(btn => attachRadialFill(btn, btn));
+        if (scrollInd && scrollOrb) attachRadialFill(scrollInd, scrollOrb);
+      })();
+
+      // Desktop-only subtle cursor parallax (disabled on touch/mobile devices for performance)
+      const supportsFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (supportsFinePointer && showcaseCol) {
+        const layers = Array.from(showcaseCol.querySelectorAll('.cinema-parallax-layer'));
+        let rafId = null;
+        let targetX = 0;
+        let targetY = 0;
+
+        function applyParallax() {
+          rafId = null;
+          layers.forEach(layer => {
+            const depth = parseFloat(layer.dataset.depth || '1');
+            const tx = targetX * 14 * depth;
+            const ty = targetY * 12 * depth;
+            const ry = targetX * 6 * depth;
+            const rx = -targetY * 5 * depth;
+            layer.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          });
+        }
+
+        heroEl.addEventListener('mousemove', (e) => {
+          const rect = heroEl.getBoundingClientRect();
+          targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          if (!rafId) rafId = window.requestAnimationFrame(applyParallax);
+        }, { passive: true });
+
+        heroEl.addEventListener('mouseleave', () => {
+          targetX = 0;
+          targetY = 0;
+          if (!rafId) rafId = window.requestAnimationFrame(applyParallax);
+        });
       }
     })();
 
