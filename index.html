@@ -7875,6 +7875,578 @@
       }
     }
 
+  
+    /* =========================================================================
+       VOXDOM SHOWCASE — Hero Title + Square Autonomous Authentic VoxDOM Canvas
+       Pure Easode light/dark tokens + VoxDOM bottom speaking gradient aura
+       ========================================================================= */
+    .voxdom-section {
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+
+    .voxdom-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px 36px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .voxdom-hero-title {
+      font-family: 'Cal Sans', 'Inter', sans-serif !important;
+      font-weight: 800;
+      font-synthesis: none;
+      font-size: clamp(4.2rem, 12.2vw, 11.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+    }
+
+    .voxdom-header-aside {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      max-width: 340px;
+      padding-bottom: 8px;
+    }
+
+    .voxdom-subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .voxdom-launch-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #ffffff;
+      background: #111318;
+      border: 1px solid rgba(17, 19, 24, 0.14);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+
+    [data-theme="dark"] .voxdom-launch-cta {
+      background: #ffffff;
+      color: #000000;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .voxdom-launch-cta:hover {
+      transform: translateY(-2px);
+    }
+
+    .voxdom-launch-cta svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.22s ease;
+    }
+
+    .voxdom-launch-cta:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* Square non-interactive demo canvas — visible in one viewport on mobile & desktop */
+    .voxdom-canvas-shell {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border-radius: 26px;
+      overflow: hidden;
+      isolation: isolate;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.12);
+    }
+
+    [data-theme="dark"] .voxdom-canvas-shell {
+      background: #000000;
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 28px 68px -24px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Subtle architectural dot grid inside canvas */
+    .voxdom-canvas-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.75;
+    }
+
+    [data-theme="dark"] .voxdom-canvas-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      opacity: 0.8;
+    }
+
+    /* VoxDOM signature bottom speaking gradient aura — strictly z-index: 0 behind all UI */
+    .voxdom-speaking-aura {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -36px;
+      height: 120px;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(36px);
+      opacity: 0.42;
+      background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 28%, #ec4899 56%, #10b981 82%, #3b82f6 100%);
+      background-size: 220% 100%;
+      animation: voxAuraFlow 7s ease-in-out infinite, voxAuraBreathe 3.2s ease-in-out infinite;
+    }
+
+    [data-theme="dark"] .voxdom-speaking-aura {
+      opacity: 0.5;
+    }
+
+    @keyframes voxAuraFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes voxAuraBreathe {
+      0%, 100% { transform: scaleY(0.92) translateY(5px); }
+      50% { transform: scaleY(1.12) translateY(-5px); }
+    }
+
+    /* Authentic VoxDOM DOM canvas stage (upper 80% of square, leaving clean zone for bottom mic) */
+    .voxdom-stage {
+      position: absolute;
+      inset: 0 0 78px 0;
+      z-index: 2;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .voxdom-stage.is-centered {
+      align-items: center;
+      justify-content: center;
+    }
+
+    .voxdom-stage.is-resetting {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+
+    /* VoxDOM visual selection outline + auto-numbered ID tag */
+    .vdom-el {
+      position: relative;
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  padding 0.42s ease,
+                  border-radius 0.42s ease,
+                  background-color 0.42s ease,
+                  border-color 0.35s ease,
+                  color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .vdom-el.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .vdom-el.is-selected {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .vdom-tag {
+      position: absolute;
+      top: -19px;
+      left: 0;
+      z-index: 5;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      color: #ffffff;
+      background: #2563eb;
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .vdom-el.is-selected > .vdom-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* #div-1 — starts as a plain VoxDOM division, then styled by voice commands */
+    .vdom-div {
+      width: 84%;
+      max-width: 410px;
+      min-height: 86px;
+      padding: 12px;
+      border-radius: 6px;
+      background: rgba(248, 250, 252, 0.94);
+      border: 1px dashed rgba(15, 23, 42, 0.26);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    [data-theme="dark"] .vdom-div {
+      background: #0b0d11;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .vdom-div.is-styled {
+      padding: 24px;
+      border-radius: 20px;
+      border-style: solid;
+      border-color: rgba(15, 23, 42, 0.1);
+      box-shadow: 0 18px 42px -18px rgba(15, 23, 42, 0.16);
+    }
+
+    [data-theme="dark"] .vdom-div.is-styled {
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 48px -18px rgba(0, 0, 0, 0.85);
+    }
+
+    .vdom-div.is-centered-content {
+      align-items: center;
+      text-align: center;
+    }
+
+    /* #heading-1 */
+    .vdom-heading {
+      margin: 0;
+      font-family: 'Poppins', sans-serif !important;
+      font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text-primary);
+      display: none;
+    }
+
+    .vdom-heading.is-mounted {
+      display: block;
+    }
+
+    /* #svg-1 — Horizontal SVG line */
+    .vdom-svg-wrap {
+      width: 100%;
+      height: 14px;
+      display: none;
+      align-items: center;
+    }
+
+    .vdom-svg-wrap.is-mounted {
+      display: flex;
+    }
+
+    .vdom-svg-line {
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      color: rgba(15, 23, 42, 0.35);
+      transition: stroke 0.4s ease, stroke-dasharray 0.35s ease;
+    }
+
+    [data-theme="dark"] .vdom-svg-line {
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .vdom-svg-wrap.is-blue-dashed .vdom-svg-line {
+      stroke: #3b82f6;
+      stroke-dasharray: 7 6;
+    }
+
+    /* #icon-1, #icon-2, #icon-3 — Multi-icon insertion row */
+    .vdom-icons-row {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .vdom-icons-row.is-mounted {
+      display: flex;
+    }
+
+    .vdom-icon-item {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+      background: rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] .vdom-icon-item {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .vdom-icon-item svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    /* #button-1 & cloned #button-2 */
+    .vdom-btn-row {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vdom-btn-row.is-mounted {
+      display: flex;
+    }
+
+    .vdom-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+    }
+
+    [data-theme="dark"] .vdom-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .vdom-btn.is-mounted {
+      display: inline-flex;
+    }
+
+    .vdom-btn.is-blue {
+      background: #2563eb !important;
+      border-color: #2563eb !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.5);
+    }
+
+    .vdom-btn.is-pill {
+      border-radius: 999px;
+    }
+
+    /* =========================================================================
+       BOTTOM-LEFT PULSING MIC + STACKING VOICE COMMAND PILLS
+       ========================================================================= */
+    .voxdom-voice-dock {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .voxdom-mic-orb {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: #111318;
+      color: #ffffff;
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.38);
+    }
+
+    [data-theme="dark"] .voxdom-mic-orb {
+      background: #ffffff;
+      color: #000000;
+      box-shadow: 0 10px 26px -6px rgba(255, 255, 255, 0.25);
+    }
+
+    .voxdom-mic-orb svg {
+      width: 19px;
+      height: 19px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .voxdom-mic-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(59, 130, 246, 0.55);
+      animation: voxMicPulse 2.1s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+    }
+
+    .voxdom-mic-ring.ring-2 {
+      animation-delay: 1.05s;
+    }
+
+    @keyframes voxMicPulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(1.75);
+        opacity: 0;
+      }
+    }
+
+    /* Command pill track right beside the mic */
+    .voxdom-cmd-track {
+      position: relative;
+      flex: 1;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .voxdom-cmd-pill {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      max-width: 100%;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      transform: translate3d(0, calc(-50% + 16px), 0) scale(0.96);
+      transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] .voxdom-cmd-pill {
+      background: rgba(16, 19, 25, 0.92);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    .voxdom-cmd-pill.is-active {
+      opacity: 1;
+      transform: translate3d(0, -50%, 0) scale(1);
+    }
+
+    .voxdom-cmd-pill.is-exiting {
+      opacity: 0;
+      transform: translate3d(0, calc(-50% - 36px), 0) scale(0.95);
+    }
+
+    .voxdom-cmd-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3b82f6;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.65);
+    }
+
+    @media (max-width: 640px) {
+      .voxdom-hero-title {
+        font-size: clamp(3.6rem, 17vw, 6.5rem);
+      }
+      .voxdom-canvas-shell {
+        border-radius: 22px;
+      }
+      .voxdom-stage {
+        inset: 0 0 68px 0;
+        padding: 16px;
+      }
+      .vdom-div {
+        width: 92%;
+        gap: 10px;
+      }
+      .vdom-div.is-styled {
+        padding: 16px;
+        border-radius: 16px;
+      }
+      .vdom-icon-item {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+      }
+      .vdom-icon-item svg {
+        width: 16px;
+        height: 16px;
+      }
+      .vdom-btn {
+        padding: 7px 13px;
+        font-size: 0.74rem;
+      }
+      .voxdom-voice-dock {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        gap: 10px;
+      }
+      .voxdom-mic-orb {
+        width: 38px;
+        height: 38px;
+      }
+      .voxdom-mic-orb svg {
+        width: 16px;
+        height: 16px;
+      }
+      .voxdom-cmd-pill {
+        font-size: 0.72rem;
+        padding: 7px 11px;
+        border-radius: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .voxdom-speaking-aura,
+      .voxdom-mic-ring {
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -8336,16 +8908,112 @@
           </p>
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-            <button type="button" class="btn-primary" onclick="openAutrexDemoModal()">
+            <a href="autrex-demo.html" class="btn-primary">
               <i data-icon="play" class="icon-sm"></i>
               <span>Expand Demo</span>
-            </button>
+            </a>
 
             <a href="https://chat.whatsapp.com/HzYHcCH4A890QNrUUs0QiX" target="_blank" rel="noopener" class="btn-whatsapp">
               <i data-icon="whatsapp" class="icon-sm"></i>
               <span>Join WhatsApp Community</span>
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         2.5. VOXDOM — Hero Title + Square Authentic Voice DOM Canvas
+         ========================================================================= -->
+    <section class="section voxdom-section" id="voxdom">
+      <div class="voxdom-header">
+        <h2 class="voxdom-hero-title">VoxDOM</h2>
+        <div class="voxdom-header-aside">
+          <p class="voxdom-subtitle">
+            Create, style, and clone real HTML, CSS, and SVG interface elements using natural voice commands.
+          </p>
+          <a href="voxdom.html" class="voxdom-launch-cta">
+            <span>Launch VoxDOM</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Square Non-Interactive Animated Demo Canvas -->
+      <div class="voxdom-canvas-shell" id="voxdom-demo-canvas" aria-label="Animated demonstration of VoxDOM executing authentic voice commands">
+        <div class="voxdom-canvas-grid" aria-hidden="true"></div>
+        <div class="voxdom-speaking-aura" aria-hidden="true"></div>
+
+        <!-- Authentic VoxDOM Output Stage -->
+        <div class="voxdom-stage" id="voxdom-stage">
+          <div class="vdom-el vdom-div" id="vdom-div-1">
+            <span class="vdom-tag">#div-1</span>
+
+            <h3 class="vdom-el vdom-heading" id="vdom-heading-1">
+              <span class="vdom-tag">#heading-1</span>
+              <span id="vdom-heading-text">Heading</span>
+            </h3>
+
+            <div class="vdom-el vdom-svg-wrap" id="vdom-svg-1">
+              <span class="vdom-tag">#svg-1</span>
+              <svg width="100%" height="10" viewBox="0 0 320 10" preserveAspectRatio="none" aria-hidden="true">
+                <line class="vdom-svg-line" x1="2" y1="5" x2="318" y2="5"></line>
+              </svg>
+            </div>
+
+            <div class="vdom-icons-row" id="vdom-icons-row">
+              <div class="vdom-el vdom-icon-item" id="vdom-icon-1">
+                <span class="vdom-tag">#icon-1</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </div>
+              <div class="vdom-el vdom-icon-item" id="vdom-icon-2">
+                <span class="vdom-tag">#icon-2</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <div class="vdom-el vdom-icon-item" id="vdom-icon-3">
+                <span class="vdom-tag">#icon-3</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="vdom-btn-row" id="vdom-btn-row">
+              <div class="vdom-el vdom-btn" id="vdom-button-1">
+                <span class="vdom-tag">#button-1</span>
+                <span id="vdom-button-1-text">Button</span>
+              </div>
+              <div class="vdom-el vdom-btn" id="vdom-button-2">
+                <span class="vdom-tag">#button-2</span>
+                <span id="vdom-button-2-text">Launch App</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-Left Continuously Pulsing Mic + Cascading Command Pills -->
+        <div class="voxdom-voice-dock" aria-hidden="true">
+          <div class="voxdom-mic-orb">
+            <span class="voxdom-mic-ring"></span>
+            <span class="voxdom-mic-ring ring-2"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+          </div>
+          <div class="voxdom-cmd-track" id="voxdom-cmd-track"></div>
         </div>
       </div>
     </section>
@@ -10115,6 +10783,264 @@
           targetY = 0;
           if (!rafId) rafId = window.requestAnimationFrame(applyParallax);
         });
+      }
+    })();
+
+  
+    /* =========================================================================
+       VOXDOM AUTHENTIC VOICE COMMAND DEMO (Square Non-Interactive Looping Canvas)
+       Only real VoxDOM NLU commands & exact corresponding DOM/SVG outputs
+       ========================================================================= */
+    (function initVoxdomAutoCanvas() {
+      const canvas = document.getElementById('voxdom-demo-canvas');
+      const stage = document.getElementById('voxdom-stage');
+      const cmdTrack = document.getElementById('voxdom-cmd-track');
+      if (!canvas || !stage || !cmdTrack) return;
+
+      const div1 = document.getElementById('vdom-div-1');
+      const heading1 = document.getElementById('vdom-heading-1');
+      const headingText = document.getElementById('vdom-heading-text');
+      const svg1 = document.getElementById('vdom-svg-1');
+      const iconsRow = document.getElementById('vdom-icons-row');
+      const icon1 = document.getElementById('vdom-icon-1');
+      const icon2 = document.getElementById('vdom-icon-2');
+      const icon3 = document.getElementById('vdom-icon-3');
+      const btnRow = document.getElementById('vdom-btn-row');
+      const btn1 = document.getElementById('vdom-button-1');
+      const btn1Text = document.getElementById('vdom-button-1-text');
+      const btn2 = document.getElementById('vdom-button-2');
+
+      const allEls = [div1, heading1, svg1, icon1, icon2, icon3, btn1, btn2];
+      let activePill = null;
+      let timers = [];
+      let isRunning = false;
+
+      function clearTimers() {
+        timers.forEach(t => clearTimeout(t));
+        timers = [];
+      }
+
+      function schedule(fn, delay) {
+        const id = setTimeout(fn, delay);
+        timers.push(id);
+        return id;
+      }
+
+      function clearSelection() {
+        allEls.forEach(el => el && el.classList.remove('is-selected'));
+      }
+
+      function showCommandPill(text) {
+        if (activePill) {
+          const prev = activePill;
+          prev.classList.remove('is-active');
+          prev.classList.add('is-exiting');
+          schedule(() => {
+            if (prev.parentNode) prev.parentNode.removeChild(prev);
+          }, 500);
+        }
+
+        const pill = document.createElement('div');
+        pill.className = 'voxdom-cmd-pill';
+        pill.innerHTML = '<span class="voxdom-cmd-dot"></span><span>\u201c' + text + '\u201d</span>';
+        cmdTrack.appendChild(pill);
+        activePill = pill;
+
+        void pill.offsetWidth;
+        pill.classList.add('is-active');
+      }
+
+      function resetStage() {
+        clearSelection();
+        stage.classList.remove('is-centered', 'is-resetting');
+        div1.classList.remove('is-visible', 'is-styled', 'is-centered-content');
+
+        heading1.classList.remove('is-mounted', 'is-visible');
+        headingText.textContent = 'Heading';
+
+        svg1.classList.remove('is-mounted', 'is-visible', 'is-blue-dashed');
+
+        iconsRow.classList.remove('is-mounted');
+        [icon1, icon2, icon3].forEach(ic => ic.classList.remove('is-visible'));
+
+        btnRow.classList.remove('is-mounted');
+        btn1.classList.remove('is-mounted', 'is-visible', 'is-blue', 'is-pill');
+        btn1Text.textContent = 'Button';
+        btn2.classList.remove('is-mounted', 'is-visible', 'is-blue', 'is-pill');
+
+        if (activePill) {
+          const prev = activePill;
+          prev.classList.remove('is-active');
+          prev.classList.add('is-exiting');
+          activePill = null;
+          schedule(() => {
+            if (prev.parentNode) prev.parentNode.removeChild(prev);
+          }, 480);
+        }
+      }
+
+      function revealEl(el) {
+        el.classList.add('is-mounted');
+        void el.offsetWidth;
+        el.classList.add('is-visible');
+      }
+
+      const steps = [
+        {
+          cmd: 'Create a division',
+          run: () => {
+            clearSelection();
+            div1.classList.add('is-visible', 'is-selected');
+          }
+        },
+        {
+          cmd: 'Set padding to 24px and border radius to 20px',
+          run: () => {
+            clearSelection();
+            div1.classList.add('is-styled', 'is-selected');
+          }
+        },
+        {
+          cmd: 'Create a heading inside division 1',
+          run: () => {
+            clearSelection();
+            revealEl(heading1);
+            heading1.classList.add('is-selected');
+          }
+        },
+        {
+          cmd: 'Set text to Design by Voice',
+          run: () => {
+            clearSelection();
+            headingText.textContent = 'Design by Voice';
+            heading1.classList.add('is-selected');
+          }
+        },
+        {
+          cmd: 'Draw a horizontal line',
+          run: () => {
+            clearSelection();
+            revealEl(svg1);
+            svg1.classList.add('is-selected');
+          }
+        },
+        {
+          cmd: 'Make it dashed and stroke color blue',
+          run: () => {
+            clearSelection();
+            svg1.classList.add('is-blue-dashed', 'is-selected');
+          }
+        },
+        {
+          cmd: 'Insert home, message and settings icons inside division 1',
+          run: () => {
+            clearSelection();
+            iconsRow.classList.add('is-mounted');
+            void iconsRow.offsetWidth;
+            [icon1, icon2, icon3].forEach(ic => ic.classList.add('is-visible', 'is-selected'));
+          }
+        },
+        {
+          cmd: 'Create a button inside division 1',
+          run: () => {
+            clearSelection();
+            btnRow.classList.add('is-mounted');
+            revealEl(btn1);
+            btn1.classList.add('is-selected');
+          }
+        },
+        {
+          cmd: 'Set text to Launch App',
+          run: () => {
+            clearSelection();
+            btn1Text.textContent = 'Launch App';
+            btn1.classList.add('is-selected');
+          }
+        },
+        {
+          cmd: 'Change its background color to blue',
+          run: () => {
+            clearSelection();
+            btn1.classList.add('is-blue', 'is-selected');
+          }
+        },
+        {
+          cmd: 'Insert a button same as button 1',
+          run: () => {
+            clearSelection();
+            btn2.classList.add('is-blue');
+            revealEl(btn2);
+            btn2.classList.add('is-selected');
+          }
+        },
+        {
+          cmd: 'Select division 1 only and center horizontally',
+          run: () => {
+            clearSelection();
+            stage.classList.add('is-centered');
+            div1.classList.add('is-selected');
+          }
+        }
+      ];
+
+      function runLoop() {
+        if (!isRunning) return;
+        clearTimers();
+        resetStage();
+
+        const stepInterval = 1950;
+        let t = 420;
+
+        steps.forEach((step) => {
+          schedule(() => {
+            showCommandPill(step.cmd);
+            schedule(() => {
+              step.run();
+            }, 250);
+          }, t);
+          t += stepInterval;
+        });
+
+        // Clear final selection outline so visitor sees clean finished VoxDOM output
+        schedule(() => {
+          clearSelection();
+        }, t + 350);
+
+        // Smooth fade-out and restart loop
+        schedule(() => {
+          stage.classList.add('is-resetting');
+          if (activePill) {
+            const prev = activePill;
+            prev.classList.remove('is-active');
+            prev.classList.add('is-exiting');
+            activePill = null;
+            schedule(() => {
+              if (prev.parentNode) prev.parentNode.removeChild(prev);
+            }, 480);
+          }
+        }, t + 3000);
+
+        schedule(() => {
+          if (isRunning) runLoop();
+        }, t + 3650);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !isRunning) {
+              isRunning = true;
+              runLoop();
+            } else if (!entry.isIntersecting && isRunning) {
+              isRunning = false;
+              clearTimers();
+            }
+          });
+        }, { threshold: 0.22 });
+        io.observe(canvas);
+      } else {
+        isRunning = true;
+        runLoop();
       }
     })();
 
