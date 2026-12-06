@@ -856,28 +856,36 @@
       line-height: 1;
       padding: 4px 7px;
       border-radius: 4px;
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.22);
+      background: rgba(15, 23, 42, 0.48);
+      color: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
       cursor: pointer;
       user-select: none;
       white-space: nowrap;
       z-index: 22;
-      transition: transform 0.1s ease, background 0.12s ease;
+      transition: background 0.12s ease, opacity 0.12s ease;
       touch-action: manipulation;
     }
 
+    .vui-tag-badge[data-attach="top"] { border-radius: 4px 4px 0 0; }
+    .vui-tag-badge[data-attach="bottom"] { border-radius: 0 0 4px 4px; }
+    .vui-tag-badge[data-attach="left"] { border-radius: 4px 0 0 4px; }
+    .vui-tag-badge[data-attach="right"] { border-radius: 0 4px 4px 0; }
+    .vui-tag-badge[data-attach="inside"] { border-radius: 4px; }
+
     .vui-tag-badge:hover {
-      background: var(--accent);
-      transform: translateY(-1px);
+      background: rgba(37, 99, 235, 0.84);
+      color: #ffffff;
       z-index: 30;
     }
 
     .vui-tag-badge.selected {
-      background: var(--accent);
+      background: rgba(37, 99, 235, 0.68);
       color: #ffffff;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 0 0 1.5px rgba(37, 99, 235, 0.35);
       z-index: 28;
     }
 
@@ -3732,31 +3740,23 @@
             badgesContainer.appendChild(box);
           });
 
-          const usedPositions = [];
+          const canvasRect = canvasNode ? canvasNode.getBoundingClientRect() : stageRect;
+          const minL = Math.max(0, canvasRect.left - stageRect.left + 2);
+          const minT = Math.max(0, canvasRect.top - stageRect.top + 2);
+          const maxR = (canvasRect.right - stageRect.left) - 2;
+          const maxB = (canvasRect.bottom - stageRect.top) - 2;
+          const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+          const usedRects = [];
+          const overlapsUsed = (t, l, w, h) => usedRects.some((u) => !(l + w <= u.l || l >= u.l + u.w || t + h <= u.t || t >= u.t + u.h));
+
           records.forEach((rec) => {
             if (!rec.node.isConnected) return;
             const rect = rec.node.getBoundingClientRect();
-            let top = rect.top - stageRect.top - 18;
-            let left = rect.left - stageRect.left;
-            if (top < 2) top = rect.top - stageRect.top + 2;
-            if (left < 2) left = 2;
-
-            let guard = 0;
-            while (
-              guard < 12 &&
-              usedPositions.some((p) => Math.abs(p.top - top) < 18 && Math.abs(p.left - left) < 66)
-            ) {
-              left += 68;
-              guard++;
-            }
-            usedPositions.push({ top, left });
-
             const badge = document.createElement('button');
             badge.type = 'button';
             badge.className = 'vui-tag-badge' + (selectedTags.includes(rec.tag) ? ' selected' : '');
             badge.textContent = rec.tag;
-            badge.style.top = top + 'px';
-            badge.style.left = left + 'px';
             badge.title = 'Select ' + rec.tag + ' (<' + rec.htmlTag + '>) — Shift+Click to multi-select';
             badge.addEventListener('click', (e) => {
               e.stopPropagation();
@@ -3767,6 +3767,58 @@
               }
             });
             badgesContainer.appendChild(badge);
+
+            const badgeW = badge.offsetWidth || Math.max(46, rec.tag.length * 7 + 14);
+            const badgeH = badge.offsetHeight || 20;
+
+            const elLeft = rect.left - stageRect.left;
+            const elTop = rect.top - stageRect.top;
+            const elRight = rect.right - stageRect.left;
+            const elBottom = rect.bottom - stageRect.top;
+
+            const maxLeft = Math.max(minL, maxR - badgeW);
+            const maxTop = Math.max(minT, maxB - badgeH);
+
+            // Try outside attachment flush to all 4 edges inside the canvas; only fall back inside if none fit
+            let attach = 'inside';
+            let top = clamp(elTop + 2, minT, maxTop);
+            let left = clamp(elLeft + 2, minL, maxLeft);
+
+            if (elTop - badgeH >= minT) {
+              attach = 'top';
+              top = elTop - badgeH;
+              left = clamp(elLeft, minL, maxLeft);
+            } else if (elBottom + badgeH <= maxB) {
+              attach = 'bottom';
+              top = elBottom;
+              left = clamp(elLeft, minL, maxLeft);
+            } else if (elLeft - badgeW >= minL) {
+              attach = 'left';
+              left = elLeft - badgeW;
+              top = clamp(elTop, minT, maxTop);
+            } else if (elRight + badgeW <= maxR) {
+              attach = 'right';
+              left = elRight;
+              top = clamp(elTop, minT, maxTop);
+            }
+
+            // Avoid overlapping sibling badges while staying along the same attached edge inside canvas bounds
+            let guard = 0;
+            while (guard < 12 && overlapsUsed(top, left, badgeW, badgeH)) {
+              if (attach === 'left' || attach === 'right') {
+                if (top + badgeH + 2 <= maxTop) top += badgeH + 2;
+                else break;
+              } else {
+                if (left + badgeW + 4 <= maxLeft) left += badgeW + 4;
+                else break;
+              }
+              guard++;
+            }
+
+            usedRects.push({ t: top, l: left, w: badgeW, h: badgeH });
+            badge.setAttribute('data-attach', attach);
+            badge.style.top = top + 'px';
+            badge.style.left = left + 'px';
           });
         }
 
